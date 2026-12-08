@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tokyo Xtreme Racer (2025): сюжет до титров</title>
+<title>Tokyo Xtreme Racer (2025): сюжет до финала</title>
 <meta name="description" content="Короткий маршрут по сюжету Tokyo Xtreme Racer (2025) для новичков: кого побеждать, на чём ездить, сколько осталось.">
 <meta name="color-scheme" content="dark light">
 <script>
@@ -165,7 +165,22 @@
   details.ref { background: var(--surface); border: 1px solid var(--line); border-radius: .6rem; margin: 0 0 .75rem; }
   details.ref > summary { cursor: pointer; padding: .75rem 1rem; font-weight: 600; font-size: 1.1rem; }
   details.ref > div { padding: 0 1rem 1rem; }
-  .placeholder { color: var(--muted); font-style: italic; }
+  details.ref h3 { font-size: 1.05rem; margin: 1rem 0 .35rem; }
+  details.ref ul, details.ref ol { padding-left: 1.3rem; }
+  details.ref li { margin: .2rem 0; }
+  .badge {
+    display: inline-block; font-size: .8rem; line-height: 1.3; font-weight: 600; white-space: nowrap;
+    color: var(--muted); border: 1px solid var(--muted); border-radius: .3rem; padding: 0 .3rem;
+  }
+  details.tbl { margin-top: .6rem; }
+  details.tbl > summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: .3rem 0; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: .9rem; min-width: 44rem; }
+  th, td { border-bottom: 1px solid var(--line); padding: .35rem .5rem; text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  small { color: var(--muted); }
+  .map { color: var(--text); --map-bg: var(--surface); }
+  .map svg { display: block; width: 100%; max-width: 400px; height: auto; margin: .5rem auto; }
 
   footer { color: var(--muted); font-size: .95rem; padding: 1rem 0 2rem; }
   footer p { margin: .35rem 0; }
@@ -204,7 +219,7 @@
   <div class="wrap">
     <div class="top-row">
       <div>
-        <h1>Tokyo Xtreme Racer (2025): сюжет до титров</h1>
+        <h1>Tokyo Xtreme Racer (2025): сюжет до финала</h1>
         <p class="sub">Самый короткий путь по основной истории для новичка. Отмечайте пройденное, остальное посчитается само.</p>
       </div>
       <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false">Светлая тема</button>
@@ -227,6 +242,20 @@
 
 <main class="wrap">
   <section class="panel" id="route" role="tabpanel" aria-labelledby="tab-route" tabindex="-1">
+    <details class="ref" id="quick" open>
+      <summary>Быстрый старт</summary>
+      <div>
+        <ol>
+          <li><strong>Режим ENJOY.</strong> При «НОВАЯ ИГРА» выберите ENJOY: древо ПЕРК открыто целиком, часть перков бесплатно. Если играете в режиме ВЫЗОВ, нажмите в древе ПЕРК кнопку ENJOY («ПЕРЕЙТИ В ENJOY»); начинать заново не нужно.</li>
+          <li><strong>Идите по списку.</strong> Карточка «Следующий шаг» показывает первый неотмеченный шаг: где искать соперника, откуда выезжать, что для него нужно. Этап засчитывается только по побеждённым лидерам команд, поэтому с середины игры просто отметьте пройденное и продолжайте.</li>
+          <li><strong>Машины: три покупки.</strong> Стартовая → CIVIC TYPE R (EK9) '99 в этапе 1 → NISSAN GT-R Premium edition (R35) '17, как только хватит 321 BP и 10 350 000 CP (обычно в этапе 2). На R35 доезжайте до конца, лишние CP вкладывайте в её детали.</li>
+          <li><strong>Как находить соперников.</strong> На КАРТЕ нажмите на задание: игра покажет, где нужный соперник, даже если он ещё не открыт. Выезжайте с ближайшей парковки или въезда (колонка «Откуда ехать»), а не из гаража наугад.</li>
+          <li><strong>Время у шагов — оценка</strong> для новичка, который идёт по этому списку: примерно 4–5 минут на заезд с поиском соперника, боссы дольше. Сумма неотмеченных шагов — сколько осталось.</li>
+        </ol>
+        <p><strong>Видео.</strong> У каждой команды и босса есть ссылки на спидран R-0109 (версия 1.5.0, 4:29:12): он побеждает ровно те же 39 команд и тех же боссов, что и этот маршрут. Смотрите, где искать соперников и как проходить повороты. Покупки, тюнинг и перки из видео не повторяйте: это свежая «НОВАЯ ИГРА» в ENJOY и очень опытный пилот. Ссылка «подъезд» — момент, когда он выезжает за соперником, «бой» — начало гонки, «лидер» — гонка с лидером команды.</p>
+      </div>
+    </details>
+
     <article class="next" id="next" aria-live="polite">
       <p class="next-label">Следующий шаг</p>
       <div class="next-body">
@@ -244,43 +273,87 @@
       </div>
     </article>
 
-    <!-- PLACEHOLDER: steps and minutes are filled in by step 09. Minutes split 21.35 h (HowLongToBeat, main story)
-         across the stages by the in-game days each stage takes in the 1.5.0 RTA. -->
+    <!-- ROUTE:BEGIN -->
     <section class="stage" id="stage-0" aria-labelledby="stage-0-h">
       <div class="stage-head">
         <h2 id="stage-0-h">Начало: C1</h2>
         <span class="stage-left" data-stage-left></span>
       </div>
-      <p class="stage-note">В игре это часть этапа 1.</p>
+      <p class="stage-note">В игре это часть этапа 1. Открываются только дороги C1.</p>
+      <p class="stage-note">Если вы уже прошли начало (открылись Новое кольцо, Ванган и Йокоханэ), отметьте весь раздел и переходите к этапу 1.</p>
       <div class="bar small" aria-hidden="true"><div class="bar-fill" data-stage-fill></div></div>
       <ol class="steps">
-        <li class="step" id="s0-01" data-min="40">
+        <li class="step" id="s0-01" data-min="5">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 0.1</span></label>
+            <label><input type="checkbox"><span class="step-title">Начните «НОВАЯ ИГРА» и выберите ENJOY в «ОГРАНИЧЕНИЯ ДРЕВА ПЕРК»</span></label>
             <span class="step-min"></span>
           </div>
-          <dl class="info">
-            <dt>Где начать</dt><dd class="placeholder">заполнится позже</dd>
-            <dt>Машина</dt><dd class="placeholder">заполнится позже</dd>
-            <dt>Перки</dt><dd class="placeholder">заполнится позже</dd>
-          </dl>
+          <dl class="info"><dt>Машина</dt><dd>—</dd><dt>Как</dt><dd>ENJOY снимает все ограничения древа ПЕРК и сразу даёт 352 BP бесплатных перков (тюнинг LV2, «Лимит CP», «Лимит BP», «Расширение гаража» и др.). Уже играете в режиме ВЫЗОВ? ГАРАЖ → ДЕРЕВО ПЕРК → кнопка ENJOY («ПЕРЕЙТИ В ENJOY»): переход в одну сторону, потраченные на эти перки BP вернутся.</dd></dl>
         </li>
-        <li class="step" id="s0-02" data-min="39">
+        <li class="step" id="s0-02" data-min="5">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 0.2</span></label>
+            <label><input type="checkbox"><span class="step-title">Купите стартовую машину у ДИЛЕРА</span></label>
             <span class="step-min"></span>
           </div>
-          <dl class="info">
-            <dt>Где начать</dt><dd class="placeholder">заполнится позже</dd>
-          </dl>
+          <dl class="info"><dt>Машина</dt><dd>SPRINTER TRUENO GT-APEX 3door (AE86) &#x27;87</dd><dt>Как</dt><dd>Без BP продаются три машины: AE86, ROADSTER RS (ND5RC) '15 и SWIFT Sport (ZC33S) '22. Спидран начинал на AE86. Деньги на тюнинг пока не тратьте: эта машина ненадолго.</dd></dl>
         </li>
-        <li class="step" id="s0-03" data-min="39">
+        <li class="step" id="s0-03" data-min="20">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 0.3</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду CHALLENGERS (5 уч.)</span></label>
             <span class="step-min"></span>
           </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1, оба направления</dd><dt>Откуда ехать</dt><dd>въезд Кандабаши (C1 внутреннее кольцо)</dd><dt>Условие</dt><dd>Первая гонка — обучающая, без трафика; проигрыш просто повторяет её.</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=52" target="_blank" rel="noopener">подъезд 0:00:52</a> · <a href="https://youtu.be/snnrXWvyKME?t=762" target="_blank" rel="noopener">лидер 0:12:42</a></dd></dl>
+        </li>
+        <li class="step" id="s0-04" data-min="20">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду DEPARTURES (5 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внешнее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=264" target="_blank" rel="noopener">подъезд 0:04:24</a> · <a href="https://youtu.be/snnrXWvyKME?t=362" target="_blank" rel="noopener">бой 0:06:02</a> · <a href="https://youtu.be/snnrXWvyKME?t=618" target="_blank" rel="noopener">лидер 0:10:18</a></dd></dl>
+        </li>
+        <li class="step" id="s0-05" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите CRIMSON BOY</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внешнее кольцо</dd><dt>Откуда ехать</dt><dd>въезд Кандабаши (C1 внешнее кольцо)</dd><dt>Условие</dt><dd>после лидера DEPARTURES (HAPPY CHAPPY)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=816" target="_blank" rel="noopener">подъезд 0:13:36</a></dd></dl>
+        </li>
+        <li class="step" id="s0-06" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите ETERNAL POLARIS (1)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внутреннее кольцо</dd><dt>Откуда ехать</dt><dd>въезд Кандабаши (C1 внутреннее кольцо)</dd><dt>Условие</dt><dd>после лидера CHALLENGERS (DOWNHILL CHALLENGER)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=914" target="_blank" rel="noopener">подъезд 0:15:14</a></dd></dl>
+        </li>
+        <li class="step" id="s0-07" data-min="20">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду ROLLING GUY (5 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внутреннее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внутреннее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=1000" target="_blank" rel="noopener">подъезд 0:16:40</a> · <a href="https://youtu.be/snnrXWvyKME?t=1302" target="_blank" rel="noopener">лидер 0:21:42</a></dd></dl>
+        </li>
+        <li class="step" id="s0-08" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите ROLLING MASTER</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внутреннее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внутреннее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Условие</dt><dd>после ROLLING GUY NO. 1</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=1358" target="_blank" rel="noopener">подъезд 0:22:38</a></dd></dl>
         </li>
       </ol>
+      <details class="tbl no-print">
+        <summary>Таблица соперников этапа</summary>
+        <div class="scroll"><table>
+          <thead><tr><th>Имя</th><th>Команда</th><th>Где искать</th><th>Откуда ехать</th><th>Условие</th><th>Видео</th></tr></thead>
+          <tbody>
+          <tr><td>все 5 участников</td><td>CHALLENGERS<br><small>Подъём нового поколения</small></td><td>C1, оба направления</td><td>въезд Кандабаши (C1 внутреннее кольцо)</td><td>Первая гонка — обучающая, без трафика; проигрыш просто повторяет её.</td><td><a href="https://youtu.be/snnrXWvyKME?t=52" target="_blank" rel="noopener">подъезд 0:00:52</a> · <a href="https://youtu.be/snnrXWvyKME?t=762" target="_blank" rel="noopener">лидер 0:12:42</a></td></tr>
+          <tr><td>все 5 участников</td><td>DEPARTURES<br><small>Возвращение бастардов</small></td><td>C1 внешнее кольцо</td><td>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=264" target="_blank" rel="noopener">подъезд 0:04:24</a> · <a href="https://youtu.be/snnrXWvyKME?t=362" target="_blank" rel="noopener">бой 0:06:02</a> · <a href="https://youtu.be/snnrXWvyKME?t=618" target="_blank" rel="noopener">лидер 0:10:18</a></td></tr>
+          <tr><td>CRIMSON BOY</td><td>босс<br><small>Возвращение бастардов</small></td><td>C1 внешнее кольцо</td><td>въезд Кандабаши (C1 внешнее кольцо)</td><td>после лидера DEPARTURES (HAPPY CHAPPY)</td><td><a href="https://youtu.be/snnrXWvyKME?t=816" target="_blank" rel="noopener">подъезд 0:13:36</a></td></tr>
+          <tr><td>ETERNAL POLARIS (1)</td><td>босс<br><small>Подъём нового поколения</small></td><td>C1 внутреннее кольцо</td><td>въезд Кандабаши (C1 внутреннее кольцо)</td><td>после лидера CHALLENGERS (DOWNHILL CHALLENGER)</td><td><a href="https://youtu.be/snnrXWvyKME?t=914" target="_blank" rel="noopener">подъезд 0:15:14</a></td></tr>
+          <tr><td>все 5 участников</td><td>ROLLING GUY<br><small>Возрождение легенды</small></td><td>C1 внутреннее кольцо</td><td>любой въезд C1 (внутреннее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=1000" target="_blank" rel="noopener">подъезд 0:16:40</a> · <a href="https://youtu.be/snnrXWvyKME?t=1302" target="_blank" rel="noopener">лидер 0:21:42</a></td></tr>
+          <tr><td>ROLLING MASTER</td><td>босс<br><small>Возрождение легенды</small></td><td>C1 внутреннее кольцо</td><td>любой въезд C1 (внутреннее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</td><td>после ROLLING GUY NO. 1</td><td><a href="https://youtu.be/snnrXWvyKME?t=1358" target="_blank" rel="noopener">подъезд 0:22:38</a></td></tr>
+          </tbody>
+        </table></div>
+      </details>
     </section>
 
     <section class="stage" id="stage-1" aria-labelledby="stage-1-h">
@@ -288,31 +361,114 @@
         <h2 id="stage-1-h">Этап 1</h2>
         <span class="stage-left" data-stage-left></span>
       </div>
+      <p class="stage-note">Нужно 2 из 3 команд в «Возрождение легенды» и «Возвращение бастардов», 2 из 4 в «Подъём нового поколения», и все 5 боссов.</p>
+      <p class="stage-note">Если вы уже в этапе 1: засчитываются только побеждённые лидеры команд. Отметьте команды, где лидер уже побеждён, и боссов, которых уже прошли; другие команды из того же набора тоже подходят (2 из 3 / 2 из 4).</p>
       <div class="bar small" aria-hidden="true"><div class="bar-fill" data-stage-fill></div></div>
       <ol class="steps">
-        <li class="step" id="s1-01" data-min="80">
+        <li class="step" id="s1-01" data-min="15">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 1.1</span></label>
+            <label><input type="checkbox"><span class="step-title">Купите машину этапа 1: CIVIC TYPE R (EK9) &#x27;99</span></label>
             <span class="step-min"></span>
           </div>
-          <dl class="info">
-            <dt>Где начать</dt><dd class="placeholder">заполнится позже</dd>
-            <dt>Машина</dt><dd class="placeholder">заполнится позже</dd>
-          </dl>
+          <dl class="info"><dt>Машина</dt><dd>CIVIC TYPE R (EK9) &#x27;99</dd><dt>Как</dt><dd>EK9: 14 BP в древе Honda и 2 700 000 CP. Спидран взял RX-8 Type S (SE3P) '03 (51 BP, 2 980 000 CP), BRZ GT (ZC6) '16 тоже хороший вариант. Старую машину можно продать: КОЛЛЕКЦИЯ → машина → ПРОДАТЬ (нужна вторая машина; ту, на которой едете, продать нельзя). Дальше копите BP и CP на R35 (этап 2).</dd></dl>
         </li>
-        <li class="step" id="s1-02" data-min="80">
+        <li class="step" id="s1-02" data-min="20">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 1.2</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду Fresh Market (4 уч.)</span></label>
             <span class="step-min"></span>
           </div>
+          <dl class="info"><dt>Где искать</dt><dd>Ванган: на восток</dd><dt>Откуда ехать</dt><dd>парковка Дайкоку; въезды Ариакэ, Ои</dd><dt>Условие</dt><dd>Участник SAGAMI&#x27;S SUMO WRESTLER выезжает только по ВС, ПН, СР и ПТ (игровые дни).</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=1884" target="_blank" rel="noopener">подъезд 0:31:24</a> · <a href="https://youtu.be/snnrXWvyKME?t=2224" target="_blank" rel="noopener">лидер 0:37:04</a></dd></dl>
         </li>
-        <li class="step" id="s1-03" data-min="75">
+        <li class="step" id="s1-03" data-min="40">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 1.3</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду FAR AWAY (9 уч.)</span></label>
             <span class="step-min"></span>
           </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: против часовой. 3 участника ждут на парковке Тацуми; один из них приводит ещё одного прямо в гонку.</dd><dt>Откуда ехать</dt><dd>парковка Тацуми</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=1986" target="_blank" rel="noopener">подъезд 0:33:06</a> · <a href="https://youtu.be/snnrXWvyKME?t=3202" target="_blank" rel="noopener">лидер 0:53:22</a></dd></dl>
+        </li>
+        <li class="step" id="s1-04" data-min="25">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду CLAN MAKITA (6 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: по часовой. 2 участника — на парковке Шибаура.</dd><dt>Откуда ехать</dt><dd>парковка Шибаура</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=1462" target="_blank" rel="noopener">подъезд 0:24:22</a> · <a href="https://youtu.be/snnrXWvyKME?t=1538" target="_blank" rel="noopener">бой 0:25:38</a> · <a href="https://youtu.be/snnrXWvyKME?t=3368" target="_blank" rel="noopener">лидер 0:56:08</a></dd></dl>
+        </li>
+        <li class="step" id="s1-05" data-min="30">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду Roadnauts (7 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: против часовой. Большинство на Новом кольце против часовой, по одному — по часовой и на Йокоханэ в центр.</dd><dt>Откуда ехать</dt><dd>парковка Тацуми; въезды Киба, Ариакэ</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=1630" target="_blank" rel="noopener">подъезд 0:27:10</a> · <a href="https://youtu.be/snnrXWvyKME?t=3544" target="_blank" rel="noopener">лидер 0:59:04</a></dd></dl>
+        </li>
+        <li class="step" id="s1-06" data-min="25">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду RHYTHM BOX (6 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: в центр. 2 участника — на парковке Хэйвадзима (в центр).</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (в центр)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=1678" target="_blank" rel="noopener">подъезд 0:27:58</a> · <a href="https://youtu.be/snnrXWvyKME?t=3690" target="_blank" rel="noopener">лидер 1:01:30</a></dd></dl>
+        </li>
+        <li class="step" id="s1-07" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите TREACHEROUS JACKKNIFE</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внутреннее кольцо</dd><dt>Откуда ехать</dt><dd>въезд Шиба-коэн (C1 внутреннее кольцо)</dd><dt>Условие</dt><dd>2 команды ветки «Возрождение легенды»</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=3732" target="_blank" rel="noopener">подъезд 1:02:12</a></dd></dl>
+        </li>
+        <li class="step" id="s1-08" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите PLAYFUL GENTLEMAN</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: из центра</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (из центра)</dd><dt>Условие</dt><dd>2 команды ветки «Подъём нового поколения»</dd><dt>Совет</dt><dd>Частый затык новичков: если проигрываете несколько раз подряд, подтяните тюнинг или навыки, а не повторяйте гонку десятый раз.</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=3826" target="_blank" rel="noopener">подъезд 1:03:46</a></dd></dl>
+        </li>
+        <li class="step" id="s1-09" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите BLOODHOUND</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внешнее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Условие</dt><dd>после TREACHEROUS JACKKNIFE</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=4054" target="_blank" rel="noopener">подъезд 1:07:34</a></dd></dl>
+        </li>
+        <li class="step" id="s1-10" data-min="30">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду INFINITY (7 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: из центра. 1 участник — на парковке Хэйвадзима (из центра), 1 — на парковке Хакодзаки.</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (из центра)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=2370" target="_blank" rel="noopener">подъезд 0:39:30</a> · <a href="https://youtu.be/snnrXWvyKME?t=4228" target="_blank" rel="noopener">лидер 1:10:28</a></dd></dl>
+        </li>
+        <li class="step" id="s1-11" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите TRANCE DRIVE</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Ванган: на восток</dd><dt>Откуда ехать</dt><dd>парковка Дайкоку; въезды Ариакэ, Ои</dd><dt>Условие</dt><dd>1 команда ветки «Подъём нового поколения»</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=4292" target="_blank" rel="noopener">подъезд 1:11:32</a></dd></dl>
+        </li>
+        <li class="step" id="s1-12" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите GOLDEN HANNYA</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: против часовой</dd><dt>Откуда ехать</dt><dd>въезд Гиндза, дальше по C1 к Новому кольцу</dd><dt>Условие</dt><dd>2 команды ветки «Возвращение бастардов»</dd><dt>Совет</dt><dd>По ходу гонки подключается CRIMSON BOY.</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=4360" target="_blank" rel="noopener">подъезд 1:12:40</a></dd></dl>
         </li>
       </ol>
+      <details class="tbl no-print">
+        <summary>Таблица соперников этапа</summary>
+        <div class="scroll"><table>
+          <thead><tr><th>Имя</th><th>Команда</th><th>Где искать</th><th>Откуда ехать</th><th>Условие</th><th>Видео</th></tr></thead>
+          <tbody>
+          <tr><td>все 4 участников</td><td>Fresh Market<br><small>Возрождение легенды</small></td><td>Ванган: на восток</td><td>парковка Дайкоку; въезды Ариакэ, Ои</td><td>Участник SAGAMI&#x27;S SUMO WRESTLER выезжает только по ВС, ПН, СР и ПТ (игровые дни).</td><td><a href="https://youtu.be/snnrXWvyKME?t=1884" target="_blank" rel="noopener">подъезд 0:31:24</a> · <a href="https://youtu.be/snnrXWvyKME?t=2224" target="_blank" rel="noopener">лидер 0:37:04</a></td></tr>
+          <tr><td>все 9 участников</td><td>FAR AWAY<br><small>Возвращение бастардов</small></td><td>Новое кольцо: против часовой. 3 участника ждут на парковке Тацуми; один из них приводит ещё одного прямо в гонку.</td><td>парковка Тацуми</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=1986" target="_blank" rel="noopener">подъезд 0:33:06</a> · <a href="https://youtu.be/snnrXWvyKME?t=3202" target="_blank" rel="noopener">лидер 0:53:22</a></td></tr>
+          <tr><td>все 6 участников</td><td>CLAN MAKITA<br><small>Подъём нового поколения</small></td><td>Новое кольцо: по часовой. 2 участника — на парковке Шибаура.</td><td>парковка Шибаура</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=1462" target="_blank" rel="noopener">подъезд 0:24:22</a> · <a href="https://youtu.be/snnrXWvyKME?t=1538" target="_blank" rel="noopener">бой 0:25:38</a> · <a href="https://youtu.be/snnrXWvyKME?t=3368" target="_blank" rel="noopener">лидер 0:56:08</a></td></tr>
+          <tr><td>все 7 участников</td><td>Roadnauts<br><small>Подъём нового поколения</small></td><td>Новое кольцо: против часовой. Большинство на Новом кольце против часовой, по одному — по часовой и на Йокоханэ в центр.</td><td>парковка Тацуми; въезды Киба, Ариакэ</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=1630" target="_blank" rel="noopener">подъезд 0:27:10</a> · <a href="https://youtu.be/snnrXWvyKME?t=3544" target="_blank" rel="noopener">лидер 0:59:04</a></td></tr>
+          <tr><td>все 6 участников</td><td>RHYTHM BOX<br><small>Возрождение легенды</small></td><td>Йокоханэ: в центр. 2 участника — на парковке Хэйвадзима (в центр).</td><td>парковка Хэйвадзима (в центр)</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=1678" target="_blank" rel="noopener">подъезд 0:27:58</a> · <a href="https://youtu.be/snnrXWvyKME?t=3690" target="_blank" rel="noopener">лидер 1:01:30</a></td></tr>
+          <tr><td>TREACHEROUS JACKKNIFE</td><td>босс<br><small>Возрождение легенды</small></td><td>C1 внутреннее кольцо</td><td>въезд Шиба-коэн (C1 внутреннее кольцо)</td><td>2 команды ветки «Возрождение легенды»</td><td><a href="https://youtu.be/snnrXWvyKME?t=3732" target="_blank" rel="noopener">подъезд 1:02:12</a></td></tr>
+          <tr><td>PLAYFUL GENTLEMAN</td><td>босс<br><small>Подъём нового поколения</small></td><td>Йокоханэ: из центра</td><td>парковка Хэйвадзима (из центра)</td><td>2 команды ветки «Подъём нового поколения»</td><td><a href="https://youtu.be/snnrXWvyKME?t=3826" target="_blank" rel="noopener">подъезд 1:03:46</a></td></tr>
+          <tr><td>BLOODHOUND</td><td>босс<br><small>Возрождение легенды</small></td><td>C1 внешнее кольцо</td><td>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</td><td>после TREACHEROUS JACKKNIFE</td><td><a href="https://youtu.be/snnrXWvyKME?t=4054" target="_blank" rel="noopener">подъезд 1:07:34</a></td></tr>
+          <tr><td>все 7 участников</td><td>INFINITY<br><small>Возвращение бастардов</small></td><td>Йокоханэ: из центра. 1 участник — на парковке Хэйвадзима (из центра), 1 — на парковке Хакодзаки.</td><td>парковка Хэйвадзима (из центра)</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=2370" target="_blank" rel="noopener">подъезд 0:39:30</a> · <a href="https://youtu.be/snnrXWvyKME?t=4228" target="_blank" rel="noopener">лидер 1:10:28</a></td></tr>
+          <tr><td>TRANCE DRIVE</td><td>босс<br><small>Подъём нового поколения</small></td><td>Ванган: на восток</td><td>парковка Дайкоку; въезды Ариакэ, Ои</td><td>1 команда ветки «Подъём нового поколения»</td><td><a href="https://youtu.be/snnrXWvyKME?t=4292" target="_blank" rel="noopener">подъезд 1:11:32</a></td></tr>
+          <tr><td>GOLDEN HANNYA</td><td>босс<br><small>Возвращение бастардов</small></td><td>Новое кольцо: против часовой</td><td>въезд Гиндза, дальше по C1 к Новому кольцу</td><td>2 команды ветки «Возвращение бастардов»</td><td><a href="https://youtu.be/snnrXWvyKME?t=4360" target="_blank" rel="noopener">подъезд 1:12:40</a></td></tr>
+          </tbody>
+        </table></div>
+      </details>
     </section>
 
     <section class="stage" id="stage-2" aria-labelledby="stage-2-h">
@@ -320,27 +476,177 @@
         <h2 id="stage-2-h">Этап 2</h2>
         <span class="stage-left" data-stage-left></span>
       </div>
+      <p class="stage-note">Нужно 5 из 8 команд «Возрождение легенды» (среди них CUPID ARROWS, Juicy Heaven, CAT×CAT), 2 из 4 «Возвращение бастардов», 3 из 5 «Подъём нового поколения» и все 8 боссов.</p>
+      <p class="stage-note">Если вы уже в этапе 2: отметьте команды с побеждённым лидером. Наполовину пройденную команду проще добить, чем начинать другую; любые 3 из 5 команд «Подъём нового поколения» подходят. R35 покупайте, как только хватит BP и CP, в любом месте этапа.</p>
       <div class="bar small" aria-hidden="true"><div class="bar-fill" data-stage-fill></div></div>
       <ol class="steps">
-        <li class="step" id="s2-01" data-min="74">
+        <li class="step" id="s2-01" data-min="5">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 2.1</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите ETERNAL POLARIS (2)</span></label>
             <span class="step-min"></span>
           </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внутреннее кольцо</dd><dt>Откуда ехать</dt><dd>парковка Хакодзаки</dd><dt>Условие</dt><dd>нет: доступна сразу</dd><dt>Совет</dt><dd>После победы у дилера появится R33 ETERNAL POLARIS за 15 000 000 CP: не берите, эта машина дороже R35 и не тюнингуется.</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=5126" target="_blank" rel="noopener">подъезд 1:25:26</a></dd></dl>
         </li>
-        <li class="step" id="s2-02" data-min="74">
+        <li class="step" id="s2-02" data-min="20">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 2.2</span></label>
+            <label><input type="checkbox"><span class="step-title">Купите NISSAN GT-R Premium edition (R35) &#x27;17</span></label>
             <span class="step-min"></span>
           </div>
+          <dl class="info"><dt>Машина</dt><dd>NISSAN GT-R Premium edition (R35) &#x27;17</dd><dt>Как</dt><dd>Нужно 321 BP на цепочку NISSAN (180SX → R32 → R33 → R34 → R35 '17) и 10 350 000 CP; «Лимит CP» LV1 (бесплатно в ENJOY) поднимает потолок кошелька выше 10 млн. Спидран купил её на 26-й игровой день и ездил на ней до конца. Уровни тюнинга (BP) переносятся, детали покупаются за CP заново.</dd></dl>
         </li>
-        <li class="step" id="s2-03" data-min="74">
+        <li class="step" id="s2-03" data-min="5">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 2.3</span></label>
+            <label><input type="checkbox"><span class="step-title">Поставьте NITRO SYSTEM на R35</span></label>
             <span class="step-min"></span>
           </div>
+          <dl class="info"><dt>Машина</dt><dd>NISSAN GT-R Premium edition (R35) &#x27;17</dd><dt>Как</dt><dd>В ENJOY перк системы нитро открыт сразу (в режиме ВЫЗОВ — после четырёх боссов этапа 1, за 0 BP). Уровни NITRO: 14 / 66 / 133 BP. Жмите только на прямых: в повороте машину уносит в стену. Запас ограничен, заправка — на парковке («ЗАПРАВИТЬ СИСТЕМУ НИТРО»).</dd></dl>
+        </li>
+        <li class="step" id="s2-04" data-min="10">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду CAT×CAT (2 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: по часовой. 1 участник — на парковке Хакодзаки.</dd><dt>Откуда ехать</dt><dd>парковка Хакодзаки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=4898" target="_blank" rel="noopener">подъезд 1:21:38</a> · <a href="https://youtu.be/snnrXWvyKME?t=5572" target="_blank" rel="noopener">лидер 1:32:52</a></dd></dl>
+        </li>
+        <li class="step" id="s2-05" data-min="15">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду M_O_E (3 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внутреннее кольцо. Один участник приводит другого прямо в гонку.</dd><dt>Откуда ехать</dt><dd>парковка Шибаура или парковка Хакодзаки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=6170" target="_blank" rel="noopener">подъезд 1:42:50</a> · <a href="https://youtu.be/snnrXWvyKME?t=6258" target="_blank" rel="noopener">лидер 1:44:18</a></dd></dl>
+        </li>
+        <li class="step" id="s2-06" data-min="20">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду Juicy Heaven (4 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: против часовой. 1 участник — на парковке Хакодзаки.</dd><dt>Откуда ехать</dt><dd>парковка Хакодзаки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=4980" target="_blank" rel="noopener">подъезд 1:23:00</a> · <a href="https://youtu.be/snnrXWvyKME?t=6392" target="_blank" rel="noopener">лидер 1:46:32</a></dd></dl>
+        </li>
+        <li class="step" id="s2-07" data-min="35">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду DANJI (8 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: против часовой</dd><dt>Откуда ехать</dt><dd>парковка Тацуми; въезды Киба, Ариакэ</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=5842" target="_blank" rel="noopener">подъезд 1:37:22</a> · <a href="https://youtu.be/snnrXWvyKME?t=6606" target="_blank" rel="noopener">лидер 1:50:06</a></dd></dl>
+        </li>
+        <li class="step" id="s2-08" data-min="15">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду DESIRE (3 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внешнее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=5970" target="_blank" rel="noopener">подъезд 1:39:30</a> · <a href="https://youtu.be/snnrXWvyKME?t=6712" target="_blank" rel="noopener">лидер 1:51:52</a></dd></dl>
+        </li>
+        <li class="step" id="s2-09" data-min="25">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду CUPID ARROWS (6 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: против часовой. 1 участник — на парковке Тацуми.</dd><dt>Откуда ехать</dt><dd>парковка Тацуми</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=4614" target="_blank" rel="noopener">подъезд 1:16:54</a> · <a href="https://youtu.be/snnrXWvyKME?t=6914" target="_blank" rel="noopener">лидер 1:55:14</a></dd></dl>
+        </li>
+        <li class="step" id="s2-10" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите MIDNIGHT ROSE</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: против часовой</dd><dt>Откуда ехать</dt><dd>въезд Шиба-коэн (C1 внутреннее кольцо)</dd><dt>Условие</dt><dd>CUPID ARROWS, Juicy Heaven и CAT×CAT</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=6954" target="_blank" rel="noopener">подъезд 1:55:54</a></dd></dl>
+        </li>
+        <li class="step" id="s2-11" data-min="50">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду STRONG FORMATION (11 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: по часовой. 5 участников — на парковке Хакодзаки; часть приходит цепочкой.</dd><dt>Откуда ехать</dt><dd>парковка Хакодзаки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=4858" target="_blank" rel="noopener">подъезд 1:20:58</a> · <a href="https://youtu.be/snnrXWvyKME?t=7142" target="_blank" rel="noopener">лидер 1:59:02</a></dd></dl>
+        </li>
+        <li class="step" id="s2-12" data-min="25">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду RACING STORM (6 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: по часовой. 2 участника — на парковке Шибаура.</dd><dt>Откуда ехать</dt><dd>парковка Шибаура</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=4736" target="_blank" rel="noopener">подъезд 1:18:56</a> · <a href="https://youtu.be/snnrXWvyKME?t=7214" target="_blank" rel="noopener">лидер 2:00:14</a></dd></dl>
+        </li>
+        <li class="step" id="s2-13" data-min="30">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду TWISTER (7 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: по часовой. 3 участника — на парковке Шибаура.</dd><dt>Откуда ехать</dt><dd>парковка Шибаура</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=4662" target="_blank" rel="noopener">подъезд 1:17:42</a> · <a href="https://youtu.be/snnrXWvyKME?t=7278" target="_blank" rel="noopener">лидер 2:01:18</a></dd></dl>
+        </li>
+        <li class="step" id="s2-14" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите MELANCHOLIC ANGEL</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внутреннее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внутреннее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Условие</dt><dd>5 из 8 команд ветки и MIDNIGHT ROSE</dd><dt>Совет</dt><dd>Повторный бой с ней в ауре сюжету не нужен.</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=7352" target="_blank" rel="noopener">подъезд 2:02:32</a></dd></dl>
+        </li>
+        <li class="step" id="s2-15" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите SHUWA SHUWA STRONG</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Ванган: на запад</dd><dt>Откуда ехать</dt><dd>въезд Синономэ</dd><dt>Условие</dt><dd>ETERNAL POLARIS (2) и 2 команды ветки</dd><dt>Совет</dt><dd>Сначала обгоните одну машину трафика: если ехать к боссу сразу, заставка увозит на Новое кольцо (совет из спидрана 1.2.1).</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=7402" target="_blank" rel="noopener">подъезд 2:03:22</a></dd></dl>
+        </li>
+        <li class="step" id="s2-16" data-min="25">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду MACHINE RANGERS (6 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: в центр. 3 участника — на парковке Хэйвадзима (в центр).</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (в центр)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=4478" target="_blank" rel="noopener">подъезд 1:14:38</a> · <a href="https://youtu.be/snnrXWvyKME?t=7510" target="_blank" rel="noopener">лидер 2:05:10</a></dd></dl>
+        </li>
+        <li class="step" id="s2-17" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите IRON OLD MAN</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: по часовой</dd><dt>Откуда ехать</dt><dd>парковка Хакодзаки</dd><dt>Условие</dt><dd>2 команды ветки «Возвращение бастардов»</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=7554" target="_blank" rel="noopener">подъезд 2:05:54</a></dd></dl>
+        </li>
+        <li class="step" id="s2-18" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите DARK TENGU</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: по часовой</dd><dt>Откуда ехать</dt><dd>въезд Фукудзуми</dd><dt>Условие</dt><dd>после IRON OLD MAN</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=7618" target="_blank" rel="noopener">подъезд 2:06:58</a></dd></dl>
+        </li>
+        <li class="step" id="s2-19" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите EVERY-LITTLE-BIT WARRIOR</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внешнее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Условие</dt><dd>ETERNAL POLARIS (2) и 3 команды ветки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=7686" target="_blank" rel="noopener">подъезд 2:08:06</a></dd></dl>
+        </li>
+        <li class="step" id="s2-20" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите CINDERELLA PAST MIDNIGHT</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внутреннее кольцо</dd><dt>Откуда ехать</dt><dd>въезд Гиндза (C1 внутреннее кольцо)</dd><dt>Условие</dt><dd>MELANCHOLIC ANGEL, DARK TENGU, SHUWA SHUWA STRONG, EVERY-LITTLE-BIT WARRIOR</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=7748" target="_blank" rel="noopener">подъезд 2:09:08</a></dd></dl>
         </li>
       </ol>
+      <details class="tbl no-print">
+        <summary>Таблица соперников этапа</summary>
+        <div class="scroll"><table>
+          <thead><tr><th>Имя</th><th>Команда</th><th>Где искать</th><th>Откуда ехать</th><th>Условие</th><th>Видео</th></tr></thead>
+          <tbody>
+          <tr><td>ETERNAL POLARIS (2)</td><td>босс<br><small>Подъём нового поколения</small></td><td>C1 внутреннее кольцо</td><td>парковка Хакодзаки</td><td>нет: доступна сразу</td><td><a href="https://youtu.be/snnrXWvyKME?t=5126" target="_blank" rel="noopener">подъезд 1:25:26</a></td></tr>
+          <tr><td>все 2 участников</td><td>CAT×CAT<br><small>Возрождение легенды</small></td><td>Новое кольцо: по часовой. 1 участник — на парковке Хакодзаки.</td><td>парковка Хакодзаки</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=4898" target="_blank" rel="noopener">подъезд 1:21:38</a> · <a href="https://youtu.be/snnrXWvyKME?t=5572" target="_blank" rel="noopener">лидер 1:32:52</a></td></tr>
+          <tr><td>все 3 участников</td><td>M_O_E<br><small>Возрождение легенды</small></td><td>C1 внутреннее кольцо. Один участник приводит другого прямо в гонку.</td><td>парковка Шибаура или парковка Хакодзаки</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=6170" target="_blank" rel="noopener">подъезд 1:42:50</a> · <a href="https://youtu.be/snnrXWvyKME?t=6258" target="_blank" rel="noopener">лидер 1:44:18</a></td></tr>
+          <tr><td>все 4 участников</td><td>Juicy Heaven<br><small>Возрождение легенды</small></td><td>Новое кольцо: против часовой. 1 участник — на парковке Хакодзаки.</td><td>парковка Хакодзаки</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=4980" target="_blank" rel="noopener">подъезд 1:23:00</a> · <a href="https://youtu.be/snnrXWvyKME?t=6392" target="_blank" rel="noopener">лидер 1:46:32</a></td></tr>
+          <tr><td>все 8 участников</td><td>DANJI<br><small>Подъём нового поколения</small></td><td>Новое кольцо: против часовой</td><td>парковка Тацуми; въезды Киба, Ариакэ</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=5842" target="_blank" rel="noopener">подъезд 1:37:22</a> · <a href="https://youtu.be/snnrXWvyKME?t=6606" target="_blank" rel="noopener">лидер 1:50:06</a></td></tr>
+          <tr><td>все 3 участников</td><td>DESIRE<br><small>Возрождение легенды</small></td><td>C1 внешнее кольцо</td><td>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=5970" target="_blank" rel="noopener">подъезд 1:39:30</a> · <a href="https://youtu.be/snnrXWvyKME?t=6712" target="_blank" rel="noopener">лидер 1:51:52</a></td></tr>
+          <tr><td>все 6 участников</td><td>CUPID ARROWS<br><small>Возрождение легенды</small></td><td>Новое кольцо: против часовой. 1 участник — на парковке Тацуми.</td><td>парковка Тацуми</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=4614" target="_blank" rel="noopener">подъезд 1:16:54</a> · <a href="https://youtu.be/snnrXWvyKME?t=6914" target="_blank" rel="noopener">лидер 1:55:14</a></td></tr>
+          <tr><td>MIDNIGHT ROSE</td><td>босс<br><small>Возрождение легенды</small></td><td>Новое кольцо: против часовой</td><td>въезд Шиба-коэн (C1 внутреннее кольцо)</td><td>CUPID ARROWS, Juicy Heaven и CAT×CAT</td><td><a href="https://youtu.be/snnrXWvyKME?t=6954" target="_blank" rel="noopener">подъезд 1:55:54</a></td></tr>
+          <tr><td>все 11 участников</td><td>STRONG FORMATION<br><small>Подъём нового поколения</small></td><td>Новое кольцо: по часовой. 5 участников — на парковке Хакодзаки; часть приходит цепочкой.</td><td>парковка Хакодзаки</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=4858" target="_blank" rel="noopener">подъезд 1:20:58</a> · <a href="https://youtu.be/snnrXWvyKME?t=7142" target="_blank" rel="noopener">лидер 1:59:02</a></td></tr>
+          <tr><td>все 6 участников</td><td>RACING STORM<br><small>Возвращение бастардов</small></td><td>Новое кольцо: по часовой. 2 участника — на парковке Шибаура.</td><td>парковка Шибаура</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=4736" target="_blank" rel="noopener">подъезд 1:18:56</a> · <a href="https://youtu.be/snnrXWvyKME?t=7214" target="_blank" rel="noopener">лидер 2:00:14</a></td></tr>
+          <tr><td>все 7 участников</td><td>TWISTER<br><small>Возвращение бастардов</small></td><td>Новое кольцо: по часовой. 3 участника — на парковке Шибаура.</td><td>парковка Шибаура</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=4662" target="_blank" rel="noopener">подъезд 1:17:42</a> · <a href="https://youtu.be/snnrXWvyKME?t=7278" target="_blank" rel="noopener">лидер 2:01:18</a></td></tr>
+          <tr><td>MELANCHOLIC ANGEL</td><td>босс<br><small>Возрождение легенды</small></td><td>C1 внутреннее кольцо</td><td>любой въезд C1 (внутреннее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</td><td>5 из 8 команд ветки и MIDNIGHT ROSE</td><td><a href="https://youtu.be/snnrXWvyKME?t=7352" target="_blank" rel="noopener">подъезд 2:02:32</a></td></tr>
+          <tr><td>SHUWA SHUWA STRONG</td><td>босс<br><small>Подъём нового поколения</small></td><td>Ванган: на запад</td><td>въезд Синономэ</td><td>ETERNAL POLARIS (2) и 2 команды ветки</td><td><a href="https://youtu.be/snnrXWvyKME?t=7402" target="_blank" rel="noopener">подъезд 2:03:22</a></td></tr>
+          <tr><td>все 6 участников</td><td>MACHINE RANGERS<br><small>Подъём нового поколения</small></td><td>Йокоханэ: в центр. 3 участника — на парковке Хэйвадзима (в центр).</td><td>парковка Хэйвадзима (в центр)</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=4478" target="_blank" rel="noopener">подъезд 1:14:38</a> · <a href="https://youtu.be/snnrXWvyKME?t=7510" target="_blank" rel="noopener">лидер 2:05:10</a></td></tr>
+          <tr><td>IRON OLD MAN</td><td>босс<br><small>Возвращение бастардов</small></td><td>Новое кольцо: по часовой</td><td>парковка Хакодзаки</td><td>2 команды ветки «Возвращение бастардов»</td><td><a href="https://youtu.be/snnrXWvyKME?t=7554" target="_blank" rel="noopener">подъезд 2:05:54</a></td></tr>
+          <tr><td>DARK TENGU</td><td>босс<br><small>Возвращение бастардов</small></td><td>Новое кольцо: по часовой</td><td>въезд Фукудзуми</td><td>после IRON OLD MAN</td><td><a href="https://youtu.be/snnrXWvyKME?t=7618" target="_blank" rel="noopener">подъезд 2:06:58</a></td></tr>
+          <tr><td>EVERY-LITTLE-BIT WARRIOR</td><td>босс<br><small>Подъём нового поколения</small></td><td>C1 внешнее кольцо</td><td>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</td><td>ETERNAL POLARIS (2) и 3 команды ветки</td><td><a href="https://youtu.be/snnrXWvyKME?t=7686" target="_blank" rel="noopener">подъезд 2:08:06</a></td></tr>
+          <tr><td>CINDERELLA PAST MIDNIGHT</td><td>босс<br><small>финал этапа</small></td><td>C1 внутреннее кольцо</td><td>въезд Гиндза (C1 внутреннее кольцо)</td><td>MELANCHOLIC ANGEL, DARK TENGU, SHUWA SHUWA STRONG, EVERY-LITTLE-BIT WARRIOR</td><td><a href="https://youtu.be/snnrXWvyKME?t=7748" target="_blank" rel="noopener">подъезд 2:09:08</a></td></tr>
+          </tbody>
+        </table></div>
+      </details>
     </section>
 
     <section class="stage" id="stage-3" aria-labelledby="stage-3-h">
@@ -348,27 +654,178 @@
         <h2 id="stage-3-h">Этап 3</h2>
         <span class="stage-left" data-stage-left></span>
       </div>
+      <p class="stage-note">Нужно 3 из 4 команд «Возрождение легенды» и «Подъём нового поколения» (RINGS и Aquarium можно пропустить), все 3 команды «Возвращение бастардов» и все боссы.</p>
+      <p class="stage-note">Если вы уже в этапе 3: отметьте команды с побеждённым лидером и пройденных боссов. Если вы уже начали RINGS или Aquarium, их можно взять вместо любой другой команды той же ветки.</p>
       <div class="bar small" aria-hidden="true"><div class="bar-fill" data-stage-fill></div></div>
       <ol class="steps">
-        <li class="step" id="s3-01" data-min="87">
+        <li class="step" id="s3-01" data-min="10">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 3.1</span></label>
+            <label><input type="checkbox"><span class="step-title">Поднимите тюнинг R35 до LV3, СИЛОВОЙ БЛОК до LV4</span></label>
             <span class="step-min"></span>
           </div>
+          <dl class="info"><dt>Машина</dt><dd>NISSAN GT-R Premium edition (R35) &#x27;17</dd><dt>Как</dt><dd>Уровни так, как их держал спидран 1.2.1 к этапу 3. Лишние CP тратьте на детали: машина лучше R35 для сюжета не нужна.</dd></dl>
         </li>
-        <li class="step" id="s3-02" data-min="87">
+        <li class="step" id="s3-02" data-min="20">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 3.2</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду COOL ENERGY (5 уч.)</span></label>
             <span class="step-min"></span>
           </div>
+          <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: в центр. Один участник приводит другого прямо в гонку.</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (в центр)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=8874" target="_blank" rel="noopener">подъезд 2:27:54</a> · <a href="https://youtu.be/snnrXWvyKME?t=9360" target="_blank" rel="noopener">лидер 2:36:00</a></dd></dl>
         </li>
-        <li class="step" id="s3-03" data-min="87">
+        <li class="step" id="s3-03" data-min="30">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 3.3</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду KNIFE AND FORKS (7 уч.)</span></label>
             <span class="step-min"></span>
           </div>
+          <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: в центр</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (в центр)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=8536" target="_blank" rel="noopener">подъезд 2:22:16</a> · <a href="https://youtu.be/snnrXWvyKME?t=9518" target="_blank" rel="noopener">лидер 2:38:38</a></dd></dl>
+        </li>
+        <li class="step" id="s3-04" data-min="20">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду FAMILY BUSINESS (5 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внешнее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=8226" target="_blank" rel="noopener">подъезд 2:17:06</a> · <a href="https://youtu.be/snnrXWvyKME?t=9602" target="_blank" rel="noopener">лидер 2:40:02</a></dd></dl>
+        </li>
+        <li class="step" id="s3-05" data-min="30">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду HARISEN Chop (7 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: из центра. 2 участника — на парковке Хэйвадзима (из центра).</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (из центра)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=7990" target="_blank" rel="noopener">подъезд 2:13:10</a> · <a href="https://youtu.be/snnrXWvyKME?t=9818" target="_blank" rel="noopener">лидер 2:43:38</a></dd></dl>
+        </li>
+        <li class="step" id="s3-06" data-min="25">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду ROAD CONCERTO (6 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: в центр</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (в центр)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=8772" target="_blank" rel="noopener">подъезд 2:26:12</a> · <a href="https://youtu.be/snnrXWvyKME?t=9932" target="_blank" rel="noopener">лидер 2:45:32</a></dd></dl>
+        </li>
+        <li class="step" id="s3-07" data-min="40">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду NAYUTA (9 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: в центр. 5 участников — на парковке Хэйвадзима (в центр).</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (в центр)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=7838" target="_blank" rel="noopener">подъезд 2:10:38</a> · <a href="https://youtu.be/snnrXWvyKME?t=10028" target="_blank" rel="noopener">лидер 2:47:08</a></dd></dl>
+        </li>
+        <li class="step" id="s3-08" data-min="30">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду TOKIO JUNGLE (7 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: по часовой. 2 участника — на парковке Хакодзаки.</dd><dt>Откуда ехать</dt><dd>парковка Хакодзаки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=8164" target="_blank" rel="noopener">подъезд 2:16:04</a> · <a href="https://youtu.be/snnrXWvyKME?t=10132" target="_blank" rel="noopener">лидер 2:48:52</a></dd></dl>
+        </li>
+        <li class="step" id="s3-09" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите TORNADO OF LOVE</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Ванган: на запад</dd><dt>Откуда ехать</dt><dd>въезды Синономэ, Ринкай-Фукутосин</dd><dt>Условие</dt><dd>2 команды ветки «Подъём нового поколения»</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=10152" target="_blank" rel="noopener">подъезд 2:49:12</a></dd></dl>
+        </li>
+        <li class="step" id="s3-10" data-min="30">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду A.S.F. (7 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: против часовой. 2 участника — на парковке Тацуми; один приводит ещё двоих.</dd><dt>Откуда ехать</dt><dd>парковка Тацуми</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=8060" target="_blank" rel="noopener">подъезд 2:14:20</a> · <a href="https://youtu.be/snnrXWvyKME?t=10272" target="_blank" rel="noopener">лидер 2:51:12</a></dd></dl>
+        </li>
+        <li class="step" id="s3-11" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите RISING SEAMAN</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Ванган: на восток</dd><dt>Откуда ехать</dt><dd>парковка Дайкоку</dd><dt>Условие</dt><dd>1 команда ветки «Подъём нового поколения»</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=10318" target="_blank" rel="noopener">подъезд 2:51:58</a></dd></dl>
+        </li>
+        <li class="step" id="s3-12" data-min="30">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду CHANGING STAGE (7 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внешнее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=8300" target="_blank" rel="noopener">подъезд 2:18:20</a> · <a href="https://youtu.be/snnrXWvyKME?t=10482" target="_blank" rel="noopener">лидер 2:54:42</a></dd></dl>
+        </li>
+        <li class="step" id="s3-13" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите DIRTY FOX</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Ванган: на запад</dd><dt>Откуда ехать</dt><dd>въезд Ринкай-Фукутосин</dd><dt>Условие</dt><dd>все 3 команды ветки «Возвращение бастардов»</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=10526" target="_blank" rel="noopener">подъезд 2:55:26</a></dd></dl>
+        </li>
+        <li class="step" id="s3-14" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите CRAZY MONKEY</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: по часовой</dd><dt>Откуда ехать</dt><dd>парковка Шибаура</dd><dt>Условие</dt><dd>все 3 команды ветки «Возвращение бастардов»</dd><dt>Совет</dt><dd>Спидран 1.2.1 уводил её с Нового кольца на Ванган поворотником (раздел «Как сэкономить время» в Справке).</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=10608" target="_blank" rel="noopener">подъезд 2:56:48</a></dd></dl>
+        </li>
+        <li class="step" id="s3-15" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите LUCIFER OTSUKA</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: в центр</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (в центр)</dd><dt>Условие</dt><dd>3 команды ветки «Возрождение легенды»</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=10714" target="_blank" rel="noopener">подъезд 2:58:34</a></dd></dl>
+        </li>
+        <li class="step" id="s3-16" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите RUMORED WRITER</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: в центр</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (в центр)</dd><dt>Условие</dt><dd>RISING SEAMAN, TORNADO OF LOVE и 3 команды ветки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=10758" target="_blank" rel="noopener">подъезд 2:59:18</a></dd></dl>
+        </li>
+        <li class="step" id="s3-17" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите UNSHAKABLE RYOMA</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: по часовой</dd><dt>Откуда ехать</dt><dd>въезд Шиохама</dd><dt>Условие</dt><dd>3 команды ветки «Возрождение легенды»</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=10830" target="_blank" rel="noopener">подъезд 3:00:30</a></dd></dl>
+        </li>
+        <li class="step" id="s3-18" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите SANDSTORM EMPEROR</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: из центра</dd><dt>Откуда ехать</dt><dd>въезд Кацусима</dd><dt>Условие</dt><dd>все 3 команды ветки «Возвращение бастардов»</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=10898" target="_blank" rel="noopener">подъезд 3:01:38</a></dd></dl>
+        </li>
+        <li class="step" id="s3-19" data-min="20">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Пройдите «Схватка: три брата Куросаки»</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: по часовой</dd><dt>Откуда ехать</dt><dd>въезд Шиохама</dd><dt>Условие</dt><dd>SANDSTORM EMPEROR, DIRTY FOX, CRAZY MONKEY</dd><dt>Совет</dt><dd>Три боя подряд: CRIMSON BOY, GOLDEN HANNYA, IRON OLD MAN.</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=10968" target="_blank" rel="noopener">подъезд 3:02:48</a></dd></dl>
+        </li>
+        <li class="step" id="s3-20" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите STEEL HEART</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внутреннее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внутреннее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Условие</dt><dd>UNSHAKABLE RYOMA и LUCIFER OTSUKA</dd><dt>Совет</dt><dd>Оба подключаются по ходу гонки.</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=11102" target="_blank" rel="noopener">подъезд 3:05:02</a></dd></dl>
         </li>
       </ol>
+      <details class="tbl no-print">
+        <summary>Таблица соперников этапа</summary>
+        <div class="scroll"><table>
+          <thead><tr><th>Имя</th><th>Команда</th><th>Где искать</th><th>Откуда ехать</th><th>Условие</th><th>Видео</th></tr></thead>
+          <tbody>
+          <tr><td>все 5 участников</td><td>COOL ENERGY<br><small>Возвращение бастардов</small></td><td>Йокоханэ: в центр. Один участник приводит другого прямо в гонку.</td><td>парковка Хэйвадзима (в центр)</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=8874" target="_blank" rel="noopener">подъезд 2:27:54</a> · <a href="https://youtu.be/snnrXWvyKME?t=9360" target="_blank" rel="noopener">лидер 2:36:00</a></td></tr>
+          <tr><td>все 7 участников</td><td>KNIFE AND FORKS<br><small>Возрождение легенды</small></td><td>Йокоханэ: в центр</td><td>парковка Хэйвадзима (в центр)</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=8536" target="_blank" rel="noopener">подъезд 2:22:16</a> · <a href="https://youtu.be/snnrXWvyKME?t=9518" target="_blank" rel="noopener">лидер 2:38:38</a></td></tr>
+          <tr><td>все 5 участников</td><td>FAMILY BUSINESS<br><small>Подъём нового поколения</small></td><td>C1 внешнее кольцо</td><td>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=8226" target="_blank" rel="noopener">подъезд 2:17:06</a> · <a href="https://youtu.be/snnrXWvyKME?t=9602" target="_blank" rel="noopener">лидер 2:40:02</a></td></tr>
+          <tr><td>все 7 участников</td><td>HARISEN Chop<br><small>Подъём нового поколения</small></td><td>Йокоханэ: из центра. 2 участника — на парковке Хэйвадзима (из центра).</td><td>парковка Хэйвадзима (из центра)</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=7990" target="_blank" rel="noopener">подъезд 2:13:10</a> · <a href="https://youtu.be/snnrXWvyKME?t=9818" target="_blank" rel="noopener">лидер 2:43:38</a></td></tr>
+          <tr><td>все 6 участников</td><td>ROAD CONCERTO<br><small>Подъём нового поколения</small></td><td>Йокоханэ: в центр</td><td>парковка Хэйвадзима (в центр)</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=8772" target="_blank" rel="noopener">подъезд 2:26:12</a> · <a href="https://youtu.be/snnrXWvyKME?t=9932" target="_blank" rel="noopener">лидер 2:45:32</a></td></tr>
+          <tr><td>все 9 участников</td><td>NAYUTA<br><small>Возвращение бастардов</small></td><td>Йокоханэ: в центр. 5 участников — на парковке Хэйвадзима (в центр).</td><td>парковка Хэйвадзима (в центр)</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=7838" target="_blank" rel="noopener">подъезд 2:10:38</a> · <a href="https://youtu.be/snnrXWvyKME?t=10028" target="_blank" rel="noopener">лидер 2:47:08</a></td></tr>
+          <tr><td>все 7 участников</td><td>TOKIO JUNGLE<br><small>Возрождение легенды</small></td><td>Новое кольцо: по часовой. 2 участника — на парковке Хакодзаки.</td><td>парковка Хакодзаки</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=8164" target="_blank" rel="noopener">подъезд 2:16:04</a> · <a href="https://youtu.be/snnrXWvyKME?t=10132" target="_blank" rel="noopener">лидер 2:48:52</a></td></tr>
+          <tr><td>TORNADO OF LOVE</td><td>босс<br><small>Подъём нового поколения</small></td><td>Ванган: на запад</td><td>въезды Синономэ, Ринкай-Фукутосин</td><td>2 команды ветки «Подъём нового поколения»</td><td><a href="https://youtu.be/snnrXWvyKME?t=10152" target="_blank" rel="noopener">подъезд 2:49:12</a></td></tr>
+          <tr><td>все 7 участников</td><td>A.S.F.<br><small>Возрождение легенды</small></td><td>Новое кольцо: против часовой. 2 участника — на парковке Тацуми; один приводит ещё двоих.</td><td>парковка Тацуми</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=8060" target="_blank" rel="noopener">подъезд 2:14:20</a> · <a href="https://youtu.be/snnrXWvyKME?t=10272" target="_blank" rel="noopener">лидер 2:51:12</a></td></tr>
+          <tr><td>RISING SEAMAN</td><td>босс<br><small>Подъём нового поколения</small></td><td>Ванган: на восток</td><td>парковка Дайкоку</td><td>1 команда ветки «Подъём нового поколения»</td><td><a href="https://youtu.be/snnrXWvyKME?t=10318" target="_blank" rel="noopener">подъезд 2:51:58</a></td></tr>
+          <tr><td>все 7 участников</td><td>CHANGING STAGE<br><small>Возвращение бастардов</small></td><td>C1 внешнее кольцо</td><td>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=8300" target="_blank" rel="noopener">подъезд 2:18:20</a> · <a href="https://youtu.be/snnrXWvyKME?t=10482" target="_blank" rel="noopener">лидер 2:54:42</a></td></tr>
+          <tr><td>DIRTY FOX</td><td>босс<br><small>Возвращение бастардов</small></td><td>Ванган: на запад</td><td>въезд Ринкай-Фукутосин</td><td>все 3 команды ветки «Возвращение бастардов»</td><td><a href="https://youtu.be/snnrXWvyKME?t=10526" target="_blank" rel="noopener">подъезд 2:55:26</a></td></tr>
+          <tr><td>CRAZY MONKEY</td><td>босс<br><small>Возвращение бастардов</small></td><td>Новое кольцо: по часовой</td><td>парковка Шибаура</td><td>все 3 команды ветки «Возвращение бастардов»</td><td><a href="https://youtu.be/snnrXWvyKME?t=10608" target="_blank" rel="noopener">подъезд 2:56:48</a></td></tr>
+          <tr><td>LUCIFER OTSUKA</td><td>босс<br><small>Возрождение легенды</small></td><td>Йокоханэ: в центр</td><td>парковка Хэйвадзима (в центр)</td><td>3 команды ветки «Возрождение легенды»</td><td><a href="https://youtu.be/snnrXWvyKME?t=10714" target="_blank" rel="noopener">подъезд 2:58:34</a></td></tr>
+          <tr><td>RUMORED WRITER</td><td>босс<br><small>Подъём нового поколения</small></td><td>Йокоханэ: в центр</td><td>парковка Хэйвадзима (в центр)</td><td>RISING SEAMAN, TORNADO OF LOVE и 3 команды ветки</td><td><a href="https://youtu.be/snnrXWvyKME?t=10758" target="_blank" rel="noopener">подъезд 2:59:18</a></td></tr>
+          <tr><td>UNSHAKABLE RYOMA</td><td>босс<br><small>Возрождение легенды</small></td><td>Новое кольцо: по часовой</td><td>въезд Шиохама</td><td>3 команды ветки «Возрождение легенды»</td><td><a href="https://youtu.be/snnrXWvyKME?t=10830" target="_blank" rel="noopener">подъезд 3:00:30</a></td></tr>
+          <tr><td>SANDSTORM EMPEROR</td><td>босс<br><small>Возвращение бастардов</small></td><td>Йокоханэ: из центра</td><td>въезд Кацусима</td><td>все 3 команды ветки «Возвращение бастардов»</td><td><a href="https://youtu.be/snnrXWvyKME?t=10898" target="_blank" rel="noopener">подъезд 3:01:38</a></td></tr>
+          <tr><td>«Схватка: три брата Куросаки»</td><td>босс<br><small>Возвращение бастардов</small></td><td>Новое кольцо: по часовой</td><td>въезд Шиохама</td><td>SANDSTORM EMPEROR, DIRTY FOX, CRAZY MONKEY</td><td><a href="https://youtu.be/snnrXWvyKME?t=10968" target="_blank" rel="noopener">подъезд 3:02:48</a></td></tr>
+          <tr><td>STEEL HEART</td><td>босс<br><small>Возрождение легенды</small></td><td>C1 внутреннее кольцо</td><td>любой въезд C1 (внутреннее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</td><td>UNSHAKABLE RYOMA и LUCIFER OTSUKA</td><td><a href="https://youtu.be/snnrXWvyKME?t=11102" target="_blank" rel="noopener">подъезд 3:05:02</a></td></tr>
+          </tbody>
+        </table></div>
+      </details>
     </section>
 
     <section class="stage" id="stage-4" aria-labelledby="stage-4-h">
@@ -376,27 +833,194 @@
         <h2 id="stage-4-h">Этап 4</h2>
         <span class="stage-left" data-stage-left></span>
       </div>
+      <p class="stage-note">Нужны все 8 команд трёх веток и все боссы. HASEGAWA'S ANGELS не нужны.</p>
+      <p class="stage-note">Если вы уже в этапе 4: отметьте команды с побеждённым лидером и пройденных боссов, дальше по списку.</p>
       <div class="bar small" aria-hidden="true"><div class="bar-fill" data-stage-fill></div></div>
       <ol class="steps">
-        <li class="step" id="s4-01" data-min="92">
+        <li class="step" id="s4-01" data-min="10">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 4.1</span></label>
+            <label><input type="checkbox"><span class="step-title">Поднимите тюнинг R35 до LV4, СИЛОВОЙ БЛОК до LV5, NITRO до LV2</span></label>
             <span class="step-min"></span>
           </div>
+          <dl class="info"><dt>Машина</dt><dd>NISSAN GT-R Premium edition (R35) &#x27;17</dd><dt>Как</dt><dd>Уровни спидрана 1.2.1 к этапу 4.</dd></dl>
         </li>
-        <li class="step" id="s4-02" data-min="92">
+        <li class="step" id="s4-02" data-min="30">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 4.2</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду Be Legend (7 уч.)</span></label>
             <span class="step-min"></span>
           </div>
+          <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: в центр. 4 участника — на парковке Хэйвадзима (в центр); один приводит ещё двоих.</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (в центр)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=11556" target="_blank" rel="noopener">подъезд 3:12:36</a> · <a href="https://youtu.be/snnrXWvyKME?t=11914" target="_blank" rel="noopener">лидер 3:18:34</a></dd></dl>
         </li>
-        <li class="step" id="s4-03" data-min="91">
+        <li class="step" id="s4-03" data-min="40">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 4.3</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду UNLIMITED (9 уч.)</span></label>
             <span class="step-min"></span>
           </div>
+          <dl class="info"><dt>Где искать</dt><dd>Ванган: на восток</dd><dt>Откуда ехать</dt><dd>парковка Дайкоку</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=12274" target="_blank" rel="noopener">подъезд 3:24:34</a> · <a href="https://youtu.be/snnrXWvyKME?t=12780" target="_blank" rel="noopener">лидер 3:33:00</a></dd></dl>
+        </li>
+        <li class="step" id="s4-04" data-min="20">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду 2Limit (5 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внешнее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=11688" target="_blank" rel="noopener">подъезд 3:14:48</a> · <a href="https://youtu.be/snnrXWvyKME?t=12936" target="_blank" rel="noopener">лидер 3:35:36</a></dd></dl>
+        </li>
+        <li class="step" id="s4-05" data-min="30">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду CLUB GARUDA (7 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Ванган: на запад. 2 участника — на парковке Дайкоку.</dd><dt>Откуда ехать</dt><dd>парковка Дайкоку</dd><dt>Условие</dt><dd>Задание появляется после GNK Racing, но соперники уже ездят.</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=11242" target="_blank" rel="noopener">подъезд 3:07:22</a> · <a href="https://youtu.be/snnrXWvyKME?t=13042" target="_blank" rel="noopener">лидер 3:37:22</a></dd></dl>
+        </li>
+        <li class="step" id="s4-06" data-min="25">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду TOP LEVEL (6 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: против часовой. 2 участника — на парковке Тацуми.</dd><dt>Откуда ехать</dt><dd>парковка Тацуми</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=11194" target="_blank" rel="noopener">подъезд 3:06:34</a> · <a href="https://youtu.be/snnrXWvyKME?t=13176" target="_blank" rel="noopener">лидер 3:39:36</a></dd></dl>
+        </li>
+        <li class="step" id="s4-07" data-min="25">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду GNK Racing (6 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внутреннее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внутреннее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=11804" target="_blank" rel="noopener">подъезд 3:16:44</a> · <a href="https://youtu.be/snnrXWvyKME?t=13406" target="_blank" rel="noopener">лидер 3:43:26</a></dd></dl>
+        </li>
+        <li class="step" id="s4-08" data-min="30">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду Neo Limited (7 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Ванган: на восток</dd><dt>Откуда ехать</dt><dd>парковка Дайкоку; въезды Ариакэ, Ои</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=11216" target="_blank" rel="noopener">подъезд 3:06:56</a> · <a href="https://youtu.be/snnrXWvyKME?t=13502" target="_blank" rel="noopener">лидер 3:45:02</a></dd></dl>
+        </li>
+        <li class="step" id="s4-09" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите SILENT CASSIOPEIA</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: по часовой</dd><dt>Откуда ехать</dt><dd>парковка Хакодзаки или парковка Шибаура</dd><dt>Условие</dt><dd>все 3 команды ветки «Возвращение бастардов»</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=13578" target="_blank" rel="noopener">подъезд 3:46:18</a></dd></dl>
+        </li>
+        <li class="step" id="s4-10" data-min="35">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду Free Way (8 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: по часовой. 5 участников — на парковке Шибаура.</dd><dt>Откуда ехать</dt><dd>парковка Шибаура</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=11402" target="_blank" rel="noopener">подъезд 3:10:02</a> · <a href="https://youtu.be/snnrXWvyKME?t=13698" target="_blank" rel="noopener">лидер 3:48:18</a></dd></dl>
+        </li>
+        <li class="step" id="s4-11" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите DAWN GARNET</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Ванган: на восток</dd><dt>Откуда ехать</dt><dd>въезд Ариакэ</dd><dt>Условие</dt><dd>все 3 команды ветки «Возвращение бастардов»</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=13782" target="_blank" rel="noopener">подъезд 3:49:42</a></dd></dl>
+        </li>
+        <li class="step" id="s4-12" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите DREAMING SPIRIT</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: по часовой</dd><dt>Откуда ехать</dt><dd>парковка Шибаура</dd><dt>Условие</dt><dd>все 3 команды ветки «Возрождение легенды»</dd><dt>Совет</dt><dd>Спидран 1.2.1 уводил его поворотником на C1 внутреннее кольцо от Гиндзы.</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=13844" target="_blank" rel="noopener">подъезд 3:50:44</a></dd></dl>
+        </li>
+        <li class="step" id="s4-13" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите SHADOW EYES</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внутреннее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внутреннее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Условие</dt><dd>все 3 команды ветки «Возрождение легенды»</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=13904" target="_blank" rel="noopener">подъезд 3:51:44</a></dd></dl>
+        </li>
+        <li class="step" id="s4-14" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите DEEP BLUE SNIPER</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: против часовой</dd><dt>Откуда ехать</dt><dd>парковка Тацуми; въезды Киба, Ариакэ</dd><dt>Условие</dt><dd>все 3 команды ветки «Возвращение бастардов»</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=13984" target="_blank" rel="noopener">подъезд 3:53:04</a></dd></dl>
+        </li>
+        <li class="step" id="s4-15" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите DYING STAR</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внешнее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Условие</dt><dd>все 3 команды ветки «Возрождение легенды»</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=14042" target="_blank" rel="noopener">подъезд 3:54:02</a></dd></dl>
+        </li>
+        <li class="step" id="s4-16" data-min="20">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Пройдите «Едем, потому что хотим ехать»</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Ванган: на запад</dd><dt>Откуда ехать</dt><dd>въезд Ринкай-Фукутосин</dd><dt>Условие</dt><dd>GNK Racing и CLUB GARUDA</dd><dt>Совет</dt><dd>Серия против семи боссов этапов 1–3 (EVERY-LITTLE-BIT WARRIOR, SHUWA SHUWA STRONG, TRANCE DRIVE, PLAYFUL GENTLEMAN, RISING SEAMAN, RUMORED WRITER, TORNADO OF LOVE); в спидране — три заезда подряд.</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=14098" target="_blank" rel="noopener">подъезд 3:54:58</a></dd></dl>
+        </li>
+        <li class="step" id="s4-17" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите SKULL BULLET</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Ванган: на восток</dd><dt>Откуда ехать</dt><dd>въезд Ои</dd><dt>Условие</dt><dd>SILENT CASSIOPEIA, DEEP BLUE SNIPER, DAWN GARNET</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=14288" target="_blank" rel="noopener">подъезд 3:58:08</a></dd></dl>
+        </li>
+        <li class="step" id="s4-18" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите MONEY DREAM</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: из центра</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (из центра)</dd><dt>Условие</dt><dd>после серии «Едем, потому что хотим ехать»</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=14360" target="_blank" rel="noopener">подъезд 3:59:20</a></dd></dl>
+        </li>
+        <li class="step" id="s4-19" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите PURSUING TAILGUNNER</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: из центра</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (из центра)</dd><dt>Условие</dt><dd>все 3 команды ветки «Возрождение легенды»</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=14422" target="_blank" rel="noopener">подъезд 4:00:22</a></dd></dl>
+        </li>
+        <li class="step" id="s4-20" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите NAMAHAGE</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: против часовой</dd><dt>Откуда ехать</dt><dd>парковка Тацуми; въезды Киба, Ариакэ</dd><dt>Условие</dt><dd>после SKULL BULLET</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=14484" target="_blank" rel="noopener">подъезд 4:01:24</a></dd></dl>
+        </li>
+        <li class="step" id="s4-21" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите CRIMSON DEVIL</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внешнее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Условие</dt><dd>DYING STAR, PURSUING TAILGUNNER, SHADOW EYES, DREAMING SPIRIT</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=14544" target="_blank" rel="noopener">подъезд 4:02:24</a></dd></dl>
+        </li>
+        <li class="step" id="s4-22" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите STUBBORN STRAIGHT</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Ванган: на восток</dd><dt>Откуда ехать</dt><dd>парковка Дайкоку; въезды Ариакэ, Ои</dd><dt>Условие</dt><dd>после MONEY DREAM</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=14612" target="_blank" rel="noopener">подъезд 4:03:32</a></dd></dl>
         </li>
       </ol>
+      <details class="tbl no-print">
+        <summary>Таблица соперников этапа</summary>
+        <div class="scroll"><table>
+          <thead><tr><th>Имя</th><th>Команда</th><th>Где искать</th><th>Откуда ехать</th><th>Условие</th><th>Видео</th></tr></thead>
+          <tbody>
+          <tr><td>все 7 участников</td><td>Be Legend<br><small>Возрождение легенды</small></td><td>Йокоханэ: в центр. 4 участника — на парковке Хэйвадзима (в центр); один приводит ещё двоих.</td><td>парковка Хэйвадзима (в центр)</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=11556" target="_blank" rel="noopener">подъезд 3:12:36</a> · <a href="https://youtu.be/snnrXWvyKME?t=11914" target="_blank" rel="noopener">лидер 3:18:34</a></td></tr>
+          <tr><td>все 9 участников</td><td>UNLIMITED<br><small>Возвращение бастардов</small></td><td>Ванган: на восток</td><td>парковка Дайкоку</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=12274" target="_blank" rel="noopener">подъезд 3:24:34</a> · <a href="https://youtu.be/snnrXWvyKME?t=12780" target="_blank" rel="noopener">лидер 3:33:00</a></td></tr>
+          <tr><td>все 5 участников</td><td>2Limit<br><small>Возвращение бастардов</small></td><td>C1 внешнее кольцо</td><td>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=11688" target="_blank" rel="noopener">подъезд 3:14:48</a> · <a href="https://youtu.be/snnrXWvyKME?t=12936" target="_blank" rel="noopener">лидер 3:35:36</a></td></tr>
+          <tr><td>все 7 участников</td><td>CLUB GARUDA<br><small>Подъём нового поколения</small></td><td>Ванган: на запад. 2 участника — на парковке Дайкоку.</td><td>парковка Дайкоку</td><td>Задание появляется после GNK Racing, но соперники уже ездят.</td><td><a href="https://youtu.be/snnrXWvyKME?t=11242" target="_blank" rel="noopener">подъезд 3:07:22</a> · <a href="https://youtu.be/snnrXWvyKME?t=13042" target="_blank" rel="noopener">лидер 3:37:22</a></td></tr>
+          <tr><td>все 6 участников</td><td>TOP LEVEL<br><small>Возрождение легенды</small></td><td>Новое кольцо: против часовой. 2 участника — на парковке Тацуми.</td><td>парковка Тацуми</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=11194" target="_blank" rel="noopener">подъезд 3:06:34</a> · <a href="https://youtu.be/snnrXWvyKME?t=13176" target="_blank" rel="noopener">лидер 3:39:36</a></td></tr>
+          <tr><td>все 6 участников</td><td>GNK Racing<br><small>Подъём нового поколения</small></td><td>C1 внутреннее кольцо</td><td>любой въезд C1 (внутреннее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=11804" target="_blank" rel="noopener">подъезд 3:16:44</a> · <a href="https://youtu.be/snnrXWvyKME?t=13406" target="_blank" rel="noopener">лидер 3:43:26</a></td></tr>
+          <tr><td>все 7 участников</td><td>Neo Limited<br><small>Возвращение бастардов</small></td><td>Ванган: на восток</td><td>парковка Дайкоку; въезды Ариакэ, Ои</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=11216" target="_blank" rel="noopener">подъезд 3:06:56</a> · <a href="https://youtu.be/snnrXWvyKME?t=13502" target="_blank" rel="noopener">лидер 3:45:02</a></td></tr>
+          <tr><td>SILENT CASSIOPEIA</td><td>босс<br><small>Возвращение бастардов</small></td><td>Новое кольцо: по часовой</td><td>парковка Хакодзаки или парковка Шибаура</td><td>все 3 команды ветки «Возвращение бастардов»</td><td><a href="https://youtu.be/snnrXWvyKME?t=13578" target="_blank" rel="noopener">подъезд 3:46:18</a></td></tr>
+          <tr><td>все 8 участников</td><td>Free Way<br><small>Возрождение легенды</small></td><td>Новое кольцо: по часовой. 5 участников — на парковке Шибаура.</td><td>парковка Шибаура</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=11402" target="_blank" rel="noopener">подъезд 3:10:02</a> · <a href="https://youtu.be/snnrXWvyKME?t=13698" target="_blank" rel="noopener">лидер 3:48:18</a></td></tr>
+          <tr><td>DAWN GARNET</td><td>босс<br><small>Возвращение бастардов</small></td><td>Ванган: на восток</td><td>въезд Ариакэ</td><td>все 3 команды ветки «Возвращение бастардов»</td><td><a href="https://youtu.be/snnrXWvyKME?t=13782" target="_blank" rel="noopener">подъезд 3:49:42</a></td></tr>
+          <tr><td>DREAMING SPIRIT</td><td>босс<br><small>Возрождение легенды</small></td><td>Новое кольцо: по часовой</td><td>парковка Шибаура</td><td>все 3 команды ветки «Возрождение легенды»</td><td><a href="https://youtu.be/snnrXWvyKME?t=13844" target="_blank" rel="noopener">подъезд 3:50:44</a></td></tr>
+          <tr><td>SHADOW EYES</td><td>босс<br><small>Возрождение легенды</small></td><td>C1 внутреннее кольцо</td><td>любой въезд C1 (внутреннее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</td><td>все 3 команды ветки «Возрождение легенды»</td><td><a href="https://youtu.be/snnrXWvyKME?t=13904" target="_blank" rel="noopener">подъезд 3:51:44</a></td></tr>
+          <tr><td>DEEP BLUE SNIPER</td><td>босс<br><small>Возвращение бастардов</small></td><td>Новое кольцо: против часовой</td><td>парковка Тацуми; въезды Киба, Ариакэ</td><td>все 3 команды ветки «Возвращение бастардов»</td><td><a href="https://youtu.be/snnrXWvyKME?t=13984" target="_blank" rel="noopener">подъезд 3:53:04</a></td></tr>
+          <tr><td>DYING STAR</td><td>босс<br><small>Возрождение легенды</small></td><td>C1 внешнее кольцо</td><td>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</td><td>все 3 команды ветки «Возрождение легенды»</td><td><a href="https://youtu.be/snnrXWvyKME?t=14042" target="_blank" rel="noopener">подъезд 3:54:02</a></td></tr>
+          <tr><td>«Едем, потому что хотим ехать»</td><td>босс<br><small>Подъём нового поколения</small></td><td>Ванган: на запад</td><td>въезд Ринкай-Фукутосин</td><td>GNK Racing и CLUB GARUDA</td><td><a href="https://youtu.be/snnrXWvyKME?t=14098" target="_blank" rel="noopener">подъезд 3:54:58</a></td></tr>
+          <tr><td>SKULL BULLET</td><td>босс<br><small>Возвращение бастардов</small></td><td>Ванган: на восток</td><td>въезд Ои</td><td>SILENT CASSIOPEIA, DEEP BLUE SNIPER, DAWN GARNET</td><td><a href="https://youtu.be/snnrXWvyKME?t=14288" target="_blank" rel="noopener">подъезд 3:58:08</a></td></tr>
+          <tr><td>MONEY DREAM</td><td>босс<br><small>Подъём нового поколения</small></td><td>Йокоханэ: из центра</td><td>парковка Хэйвадзима (из центра)</td><td>после серии «Едем, потому что хотим ехать»</td><td><a href="https://youtu.be/snnrXWvyKME?t=14360" target="_blank" rel="noopener">подъезд 3:59:20</a></td></tr>
+          <tr><td>PURSUING TAILGUNNER</td><td>босс<br><small>Возрождение легенды</small></td><td>Йокоханэ: из центра</td><td>парковка Хэйвадзима (из центра)</td><td>все 3 команды ветки «Возрождение легенды»</td><td><a href="https://youtu.be/snnrXWvyKME?t=14422" target="_blank" rel="noopener">подъезд 4:00:22</a></td></tr>
+          <tr><td>NAMAHAGE</td><td>босс<br><small>Возвращение бастардов</small></td><td>Новое кольцо: против часовой</td><td>парковка Тацуми; въезды Киба, Ариакэ</td><td>после SKULL BULLET</td><td><a href="https://youtu.be/snnrXWvyKME?t=14484" target="_blank" rel="noopener">подъезд 4:01:24</a></td></tr>
+          <tr><td>CRIMSON DEVIL</td><td>босс<br><small>Возрождение легенды</small></td><td>C1 внешнее кольцо</td><td>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</td><td>DYING STAR, PURSUING TAILGUNNER, SHADOW EYES, DREAMING SPIRIT</td><td><a href="https://youtu.be/snnrXWvyKME?t=14544" target="_blank" rel="noopener">подъезд 4:02:24</a></td></tr>
+          <tr><td>STUBBORN STRAIGHT</td><td>босс<br><small>Подъём нового поколения</small></td><td>Ванган: на восток</td><td>парковка Дайкоку; въезды Ариакэ, Ои</td><td>после MONEY DREAM</td><td><a href="https://youtu.be/snnrXWvyKME?t=14612" target="_blank" rel="noopener">подъезд 4:03:32</a></td></tr>
+          </tbody>
+        </table></div>
+      </details>
     </section>
 
     <section class="stage" id="stage-5" aria-labelledby="stage-5-h">
@@ -404,28 +1028,108 @@
         <h2 id="stage-5-h">Этап 5</h2>
         <span class="stage-left" data-stage-left></span>
       </div>
+      <p class="stage-note">Три команды и цепочка боссов через все ветки до MACHINE LIGHT KING.</p>
+      <p class="stage-note">Если вы уже в этапе 5: отметьте пройденное; цепочка боссов идёт строго по порядку списка.</p>
       <div class="bar small" aria-hidden="true"><div class="bar-fill" data-stage-fill></div></div>
       <ol class="steps">
-        <li class="step" id="s5-01" data-min="57">
+        <li class="step" id="s5-01" data-min="10">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 5.1</span></label>
+            <label><input type="checkbox"><span class="step-title">Поднимите тюнинг R35 до LV5, СИЛОВОЙ БЛОК до LV6–7</span></label>
             <span class="step-min"></span>
           </div>
+          <dl class="info"><dt>Машина</dt><dd>NISSAN GT-R Premium edition (R35) &#x27;17</dd><dt>Как</dt><dd>Уровни спидрана 1.2.1 к этапу 5.</dd></dl>
         </li>
-        <li class="step" id="s5-02" data-min="57">
+        <li class="step" id="s5-02" data-min="25">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 5.2</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду ROYAL DREAMS (6 уч.)</span></label>
             <span class="step-min"></span>
           </div>
+          <dl class="info"><dt>Где искать</dt><dd>Ванган: на запад. Один участник приводит ещё двоих.</dd><dt>Откуда ехать</dt><dd>парковка Дайкоку</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=15100" target="_blank" rel="noopener">подъезд 4:11:40</a> · <a href="https://youtu.be/snnrXWvyKME?t=15280" target="_blank" rel="noopener">лидер 4:14:40</a></dd></dl>
         </li>
-        <li class="step" id="s5-03" data-min="56">
+        <li class="step" id="s5-03" data-min="45">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 5.3: титры</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду SPEED MASTER (10 уч.)</span></label>
             <span class="step-min"></span>
           </div>
+          <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: в центр. Часть участников приходит цепочкой.</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (в центр)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=14850" target="_blank" rel="noopener">подъезд 4:07:30</a> · <a href="https://youtu.be/snnrXWvyKME?t=15472" target="_blank" rel="noopener">лидер 4:17:52</a></dd></dl>
+        </li>
+        <li class="step" id="s5-04" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите ETERNAL POLARIS (3)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Ванган: на восток</dd><dt>Откуда ехать</dt><dd>въезд Ариакэ</dd><dt>Условие</dt><dd>—</dd><dt>Совет</dt><dd>По ходу гонки подключаются MONEY DREAM и STUBBORN STRAIGHT.</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=15512" target="_blank" rel="noopener">подъезд 4:18:32</a></dd></dl>
+        </li>
+        <li class="step" id="s5-05" data-min="30">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите команду ASIAN AGES (7 уч.)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: из центра. 2 участника — на парковке Хэйвадзима (из центра).</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (из центра)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=14706" target="_blank" rel="noopener">подъезд 4:05:06</a> · <a href="https://youtu.be/snnrXWvyKME?t=15700" target="_blank" rel="noopener">лидер 4:21:40</a></dd></dl>
+        </li>
+        <li class="step" id="s5-06" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите SNAKE EYES (1)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внешнее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Условие</dt><dd>—</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=15768" target="_blank" rel="noopener">подъезд 4:22:48</a></dd></dl>
+        </li>
+        <li class="step" id="s5-07" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите SWIFT EMPEROR (1)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внешнее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Условие</dt><dd>после SNAKE EYES (1)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=15846" target="_blank" rel="noopener">подъезд 4:24:06</a></dd></dl>
+        </li>
+        <li class="step" id="s5-08" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите ETERNAL POLARIS (4)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: в центр</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (в центр)</dd><dt>Условие</dt><dd>после ETERNAL POLARIS (3)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=15890" target="_blank" rel="noopener">подъезд 4:24:50</a></dd></dl>
+        </li>
+        <li class="step" id="s5-09" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите SNAKE EYES (2)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: по часовой</dd><dt>Откуда ехать</dt><dd>въезд Фукудзуми</dd><dt>Условие</dt><dd>после SWIFT EMPEROR (1)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=15956" target="_blank" rel="noopener">подъезд 4:25:56</a></dd></dl>
+        </li>
+        <li class="step" id="s5-10" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите SWIFT EMPEROR (2)</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>Ванган: на запад</dd><dt>Откуда ехать</dt><dd>въезд Ринкай-Фукутосин</dd><dt>Условие</dt><dd>ETERNAL POLARIS (4) и SNAKE EYES (2)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=16020" target="_blank" rel="noopener">подъезд 4:27:00</a></dd></dl>
+        </li>
+        <li class="step" id="s5-11" data-min="5">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Победите MACHINE LIGHT KING</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info"><dt>Где искать</dt><dd>C1 внешнее кольцо</dd><dt>Откуда ехать</dt><dd>въезд Гиндза (C1 внешнее кольцо)</dd><dt>Условие</dt><dd>после SWIFT EMPEROR (2)</dd><dt>Совет</dt><dd>Финал основного сюжета: концовка и 20 000 000 CP. Идут ли после неё титры — <span class="badge">не проверено</span>.</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=16100" target="_blank" rel="noopener">подъезд 4:28:20</a></dd></dl>
         </li>
       </ol>
+      <details class="tbl no-print">
+        <summary>Таблица соперников этапа</summary>
+        <div class="scroll"><table>
+          <thead><tr><th>Имя</th><th>Команда</th><th>Где искать</th><th>Откуда ехать</th><th>Условие</th><th>Видео</th></tr></thead>
+          <tbody>
+          <tr><td>все 6 участников</td><td>ROYAL DREAMS<br><small>Подъём нового поколения</small></td><td>Ванган: на запад. Один участник приводит ещё двоих.</td><td>парковка Дайкоку</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=15100" target="_blank" rel="noopener">подъезд 4:11:40</a> · <a href="https://youtu.be/snnrXWvyKME?t=15280" target="_blank" rel="noopener">лидер 4:14:40</a></td></tr>
+          <tr><td>все 10 участников</td><td>SPEED MASTER<br><small>Возрождение легенды</small></td><td>Йокоханэ: в центр. Часть участников приходит цепочкой.</td><td>парковка Хэйвадзима (в центр)</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=14850" target="_blank" rel="noopener">подъезд 4:07:30</a> · <a href="https://youtu.be/snnrXWvyKME?t=15472" target="_blank" rel="noopener">лидер 4:17:52</a></td></tr>
+          <tr><td>ETERNAL POLARIS (3)</td><td>босс<br><small>Подъём нового поколения</small></td><td>Ванган: на восток</td><td>въезд Ариакэ</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=15512" target="_blank" rel="noopener">подъезд 4:18:32</a></td></tr>
+          <tr><td>все 7 участников</td><td>ASIAN AGES<br><small>Возвращение бастардов</small></td><td>Йокоханэ: из центра. 2 участника — на парковке Хэйвадзима (из центра).</td><td>парковка Хэйвадзима (из центра)</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=14706" target="_blank" rel="noopener">подъезд 4:05:06</a> · <a href="https://youtu.be/snnrXWvyKME?t=15700" target="_blank" rel="noopener">лидер 4:21:40</a></td></tr>
+          <tr><td>SNAKE EYES (1)</td><td>босс<br><small>Возвращение бастардов</small></td><td>C1 внешнее кольцо</td><td>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</td><td>—</td><td><a href="https://youtu.be/snnrXWvyKME?t=15768" target="_blank" rel="noopener">подъезд 4:22:48</a></td></tr>
+          <tr><td>SWIFT EMPEROR (1)</td><td>босс<br><small>Возрождение легенды</small></td><td>C1 внешнее кольцо</td><td>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</td><td>после SNAKE EYES (1)</td><td><a href="https://youtu.be/snnrXWvyKME?t=15846" target="_blank" rel="noopener">подъезд 4:24:06</a></td></tr>
+          <tr><td>ETERNAL POLARIS (4)</td><td>босс<br><small>Подъём нового поколения</small></td><td>Йокоханэ: в центр</td><td>парковка Хэйвадзима (в центр)</td><td>после ETERNAL POLARIS (3)</td><td><a href="https://youtu.be/snnrXWvyKME?t=15890" target="_blank" rel="noopener">подъезд 4:24:50</a></td></tr>
+          <tr><td>SNAKE EYES (2)</td><td>босс<br><small>Возвращение бастардов</small></td><td>Новое кольцо: по часовой</td><td>въезд Фукудзуми</td><td>после SWIFT EMPEROR (1)</td><td><a href="https://youtu.be/snnrXWvyKME?t=15956" target="_blank" rel="noopener">подъезд 4:25:56</a></td></tr>
+          <tr><td>SWIFT EMPEROR (2)</td><td>босс<br><small>Возрождение легенды</small></td><td>Ванган: на запад</td><td>въезд Ринкай-Фукутосин</td><td>ETERNAL POLARIS (4) и SNAKE EYES (2)</td><td><a href="https://youtu.be/snnrXWvyKME?t=16020" target="_blank" rel="noopener">подъезд 4:27:00</a></td></tr>
+          <tr><td>MACHINE LIGHT KING</td><td>босс<br><small>финал этапа</small></td><td>C1 внешнее кольцо</td><td>въезд Гиндза (C1 внешнее кольцо)</td><td>после SWIFT EMPEROR (2)</td><td><a href="https://youtu.be/snnrXWvyKME?t=16100" target="_blank" rel="noopener">подъезд 4:28:20</a></td></tr>
+          </tbody>
+        </table></div>
+      </details>
     </section>
+<!-- ROUTE:END -->
 
     <div class="reset">
       <button type="button" id="reset">Сбросить отметки</button>
@@ -437,23 +1141,200 @@
     <h2 class="sr-only">Справка</h2>
     <details class="ref" id="ref-cars">
       <summary>Машины</summary>
-      <div><p class="placeholder">Раздел заполнится позже.</p></div>
+      <div>
+        <p>Сначала BP открывает машину в древе её марки (каждый узел требует предыдущий), потом машина покупается за CP у ДИЛЕРА. В ENJOY все машины доступны сразу, ограничивают только BP и CP.</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Когда</th><th>Машина</th><th>BP (вся цепочка)</th><th>Цена, CP</th><th>Зачем</th></tr></thead>
+          <tbody>
+            <tr><td>Старт</td><td>SPRINTER TRUENO GT-APEX 3door (AE86) '87</td><td>0</td><td>—</td><td>одна из трёх машин без BP; на ней начинал спидран</td></tr>
+            <tr><td>Этап 1</td><td>CIVIC TYPE R (EK9) '99</td><td>14</td><td>2 700 000</td><td>дешёвая и быстрая; замены: RX-8 Type S (SE3P) '03 (51 BP, 2 980 000), BRZ GT (ZC6) '16</td></tr>
+            <tr><td>Этап 2</td><td>NISSAN GT-R Premium edition (R35) '17</td><td>321 (180SX → R32 → R33 → R34 → R35)</td><td>10 350 000</td><td>самая быстрая машина игры по трём независимым гайдам; спидран купил её на 26-й день и не менял до конца</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Не лучше ли машина ещё сильнее?</h3>
+        <p>Для сюжета — нет. Гайды, которые сравнивают машины, ставят R35 первой, LFA (37 500 000 CP) второй и медленнее. Сравнения R35 '17 с T-spec '24 (21 910 000 CP) мы не нашли <span class="badge">не проверено</span>. Главное ограничение — BP, а не CP: каждый уровень детали сначала открывается за BP, потом покупается за CP, и на новой машине детали покупаются заново. Поэтому лишние CP выгоднее вложить в детали R35, чем в новую машину.</p>
+        <h3>Продажа</h3>
+        <p>КОЛЛЕКЦИЯ → выберите машину → ПРОДАТЬ. Нужна вторая машина: ту, на которой едете, продать нельзя. Возвращается 50 % цены (перк «Сохранение стоимости» поднимает до 80 %).</p>
+        <h3>Если играете в режиме ВЫЗОВ и не хотите переходить в ENJOY</h3>
+        <p>R35 откроется только в этапе 5. Путь: EK9 (этап 1) → S2000 2.0 TYPE-V (AP1) '03 (этап 2) → R34 (этап 3) → R35 (этап 5). Держится ли R34 в этапе 4 <span class="badge">не проверено</span>.</p>
+      </div>
     </details>
     <details class="ref" id="ref-parts">
       <summary>Детали и тюнинг</summary>
-      <div><p class="placeholder">Раздел заполнится позже.</p></div>
+      <div>
+        <p>Уровни деталей открываются в древе ТЮНИНГ за BP и покупаются за CP. ENJOY бесплатно даёт LV2 у основных деталей и LV1 у LSD. Ориентир — уровни спидрана 1.2.1:</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Этап</th><th>Детали</th><th>СИЛОВОЙ БЛОК</th><th>NITRO SYSTEM</th></tr></thead>
+          <tbody>
+            <tr><td>Начало, 1</td><td>LV1–2</td><td>LV1–2</td><td>—</td></tr>
+            <tr><td>2</td><td>LV2–3</td><td>LV2–3</td><td>LV1</td></tr>
+            <tr><td>3</td><td>LV3</td><td>LV4</td><td>LV1</td></tr>
+            <tr><td>4</td><td>LV4</td><td>LV5</td><td>LV2</td></tr>
+            <tr><td>5</td><td>LV5</td><td>LV6–7</td><td>LV2</td></tr>
+          </tbody>
+        </table></div>
+        <p>Порядок: СИЛОВОЙ БЛОК, ВЫХЛОПНАЯ СИСТЕМА, ВПУСКНАЯ СИСТЕМА, ТРАНСМИССИЯ, СЦЕПЛЕНИЕ, кузов, LSD; NITRO SYSTEM — как только сможете. Точных уровней под каждую машину ни один источник не даёт.</p>
+        <h3>Нитро</h3>
+        <ul>
+          <li><strong>Когда купить.</strong> В ENJOY перк системы нитро открыт сразу; в режиме ВЫЗОВ — после BLOODHOUND, GOLDEN HANNYA, TRANCE DRIVE и PLAYFUL GENTLEMAN, и стоит 0 BP. Берите сразу: в гайдах нитро называют очень сильным. Уровни NITRO (14 / 66 / 133 BP) увеличивают запас («Увеличение запаса системы нитро»).</li>
+          <li><strong>Как жать.</strong> Только на прямых, когда руль прямо: в повороте с нитро машину уносит в стену.</li>
+          <li><strong>Запас.</strong> Топливо нитро кончается; заправка на парковке: «ЗАПРАВИТЬ СИСТЕМУ НИТРО», за CP («Оплата топлива для нитро» в итогах ночи). Перед боссом заезжайте на парковку с полным баком.</li>
+          <li><strong>Навыки.</strong> В древе ВОДИТЕЛЬ есть навыки, которые снижают расход нитро или восстанавливают шкалу SP за его использование.</li>
+          <li>Сколько длится один запас и восполняется ли он сам <span class="badge">не проверено</span>.</li>
+        </ul>
+        <p>Легендарный Тюнер (+1 уровень случайной детали на одну ночь) для сюжета не нужен.</p>
+      </div>
     </details>
     <details class="ref" id="ref-perks">
-      <summary>Перки</summary>
-      <div><p class="placeholder">Раздел заполнится позже.</p></div>
+      <summary>Перки и BP</summary>
+      <div>
+        <p>BP дают за победы над соперниками (машины трафика дают только CP). BP — главное узкое место, поэтому тратьте их в таком порядке:</p>
+        <ol>
+          <li>Машина этапа 1: EK9, 14 BP.</li>
+          <li>Один атакующий навык (слот C — всего один навык): «В центре внимания», «Секрет первопроходца» или «Боевой запал». Это набор спидрана 1.2.1; после патча 1.0.2 навыки ослабили, но они по-прежнему сильные <span class="badge">не проверено на 1.6</span>.</li>
+          <li>«Услуги перегонщика», 62 BP: переезд между парковками без конца ночи.</li>
+          <li>Цепочка NISSAN до R35 '17: 321 BP.</li>
+          <li>После R35: слоты навыков B (21 BP) и A (37 BP), все три навыка до LV5 (по 109 BP), уровни деталей по таблице «Детали и тюнинг», NITRO.</li>
+        </ol>
+        <p>Порядок — наша рекомендация: сначала то, что ускоряет каждую ночь, потом R35. Навыки ставятся в ГАРАЖЕ («НИТРО И НАВЫКИ»).</p>
+        <h3>Деньги</h3>
+        <ul>
+          <li>Фармить не нужно: всё на маршруте покупается на награды за сюжетных соперников.</li>
+          <li>«ДОП. ПРАВИЛА» в ГАРАЖЕ: +50 % CP за выигранные дуэли, но вода, масло и шины расходуются между гонками; при масле 115 °C мотор уходит в аварийный режим. По умолчанию держите выключенными. Если следите за датчиками, их можно включить до покупки R35: атмосферные EK9 и S2000 греются медленно.</li>
+          <li>Идеальный старт: +1 000 CP и небольшой разгон. «ДАЛЬНИЙ ПРОХОД»: 100 000 CP за каждые 25 км за ночь (АВТОПИЛОТ тоже считается).</li>
+        </ul>
+      </div>
+    </details>
+    <details class="ref" id="ref-time">
+      <summary>Как сэкономить время</summary>
+      <div>
+        <ul>
+          <li><strong>КАРТА.</strong> Нажмите на задание — увидите, где нужный соперник. Список на планшете показывает, кто сейчас на дороге. Не листайте карту дольше минуты: решите, куда едете, и жмите ВЫЕЗД.</li>
+          <li><strong>Старт рядом с целью.</strong> Выбирайте парковку или въезд на нужной дороге (раздел «Карта», колонка «Откуда ехать»). Между парковками можно перемещаться, а с перком «Услуги перегонщика» — без конца ночи.</li>
+          <li><strong>Парковки.</strong> Многие участники команд ждут на парковках, бой там начинается сразу. Состав парковки меняется после каждой победы, даже над машиной трафика: если нужного соперника нет, выиграйте у трафика и заезжайте снова.</li>
+          <li><strong>Поворотник.</strong> Когда вы впереди, «Левый/Правый поворотник» на развилке выбирает дорогу, и соперник едет за вами (если не может — ничья). Так соперника уводят на нужную дорогу.</li>
+          <li><strong>АВТОПИЛОТ</strong> («Переключение автопилота») едет по разметке на ограничении скорости, накручивает километры и охлаждает мотор.</li>
+          <li><strong>Сход.</strong> Проигранную гонку можно бросить, удерживая «Аварийка». Клавиши по умолчанию — в OPTIONS, там же их можно переназначить.</li>
+          <li><strong>Пустая ночь.</strong> Если нужных соперников нет, пропустите ночь на парковке.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="ref" id="ref-skip">
+      <summary>Не тратьте на это время</summary>
+      <div>
+        <ul>
+          <li>Лишние команды: в этапе 1 — PHASE X, RED POLLUTION, K-uicks, ROULETTE GUY; в этапе 2 — The Pleiades, TRI EDGE, ANOTHER STAR, ROLLING GALS, COMMANDER, Tornado '90, M CONNECT; в этапе 3 — RINGS и Aquarium; в этапе 4 — HASEGAWA'S ANGELS. Там, где ветке нужны не все команды (2 из 3, 3 из 4 и т. п.), уже начатую лишнюю команду можно засчитать вместо другой.</li>
+          <li>Повторный бой с MELANCHOLIC ANGEL в ауре — сюжету не нужен.</li>
+          <li>R33 ETERNAL POLARIS у дилера (15 000 000 CP): дороже R35 и не тюнингуется.</li>
+          <li>Машины на всякий случай: покупайте только то, на чём поедете.</li>
+          <li>Легендарный Тюнер и фарм денег.</li>
+          <li>Wanderers, этап 6, RECORD и истинная концовка — за пределами основного сюжета.</li>
+        </ul>
+      </div>
     </details>
     <details class="ref" id="ref-map">
       <summary>Карта</summary>
-      <div><p class="placeholder">Раздел заполнится позже.</p></div>
+      <div>
+        <p>Соперники ездят по четырём дорогам в двух направлениях. Парковки в тексте названы как на карте игры: «парковка Хакодзаки».</p>
+        <div class="map"><!-- MAP:BEGIN -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 640" role="img" aria-labelledby="txr-map-title" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<title id="txr-map-title">Схема дорог Tokyo Xtreme Racer: C1, Новое кольцо, Ванган, Йокоханэ, парковки и развязки</title>
+<style>
+.r{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.c1{stroke:var(--map-c1,#e4572e)}.nc{stroke:var(--map-nc,#9b6cf0)}
+.bay{stroke:var(--map-bay,#2a9df4)}.yh{stroke:var(--map-yh,#2eb872)}
+.oth{stroke:currentColor;opacity:.45;stroke-width:3.5}
+.j{fill:var(--map-bg,#fff);stroke:currentColor;stroke-width:2}
+.pa{fill:var(--map-pa,#1f8f4e)}.pat{fill:#fff;font-weight:700;font-size:11px}
+text{fill:currentColor;font-size:12px}
+.lab-c1,.lab-nc,.lab-bay,.lab-yh{font-weight:700;font-size:14px}
+.lab-c1{fill:var(--map-c1,#e4572e)}.lab-nc{fill:var(--map-nc,#9b6cf0)}
+.lab-bay{fill:var(--map-bay,#2a9df4)}.lab-yh{fill:var(--map-yh,#2eb872)}
+.lab-mini{font-size:11px;opacity:.75}
+@media (prefers-color-scheme:dark){.j{fill:var(--map-bg,#111)}}
+</style>
+<ellipse class="r c1" cx="265.0" cy="60.0" rx="36.25" ry="42.5"/>
+<polyline class="r oth" points="46.2,608.0 102.0,586.0 130.5,547.0"/>
+<polyline class="r oth" points="130.5,547.0 107.8,518.0 106.0,481.0"/>
+<polyline class="r yh" points="260.0,138.0 255.0,194.2 235.0,242.5 237.5,262.5 250.2,307.0 243.8,343.8 235.2,373.2 192.5,433.5 174.2,449.2 155.5,462.2 143.5,464.5 106.0,481.0 52.2,510.0 11.0,562.8 46.2,608.0"/>
+<polyline class="r bay" points="330.5,145.5 321.2,155.2 297.0,175.0 283.2,183.5 261.8,203.2 262.0,245.8 263.8,261.2 299.5,322.8 316.2,339.5 338.8,387.8 325.5,433.5 262.5,473.8 192.5,514.2 130.5,547.0"/>
+<polyline class="r nc" points="300.5,40.5 310.8,38.5 325.8,38.2"/>
+<polyline class="r nc" points="325.8,38.2 332.0,47.5 343.5,55.0 348.5,60.5 358.0,67.2 360.8,82.0 369.5,103.5 368.8,132.0"/>
+<polyline class="r nc" points="368.8,132.0 345.0,140.0 330.5,145.5"/>
+<polyline class="r nc" points="330.5,145.5 306.8,146.8 290.8,150.5 267.2,140.0 260.0,138.0"/>
+<polyline class="r nc" points="260.0,138.0 267.5,116.2 280.5,97.5"/>
+<circle class="j" cx="280.5" cy="97.5" r="4"/>
+<text x="260.5" y="129.5" text-anchor="end">Хамадзакибаси</text>
+<circle class="j" cx="330.5" cy="145.5" r="4"/>
+<text x="340.5" y="161.5" text-anchor="start">Ариакэ</text>
+<circle class="j" cx="106.0" cy="481.0" r="4"/>
+<text x="98.0" y="473.0" text-anchor="end">Намамуги</text>
+<circle class="j" cx="300.5" cy="40.5" r="4"/>
+<circle class="j" cx="325.8" cy="38.2" r="4"/>
+<circle class="j" cx="368.8" cy="132.0" r="4"/>
+<circle class="j" cx="260.0" cy="138.0" r="4"/>
+<circle class="j" cx="130.5" cy="547.0" r="4"/>
+<rect class="pa" x="324.2" y="28.0" width="14" height="14" rx="2"/><text class="pat" x="331.2" y="39.0" text-anchor="middle">P</text>
+<text x="311.2" y="23.0" text-anchor="start">Хакодзаки PA</text>
+<rect class="pa" x="367.5" y="120.0" width="14" height="14" rx="2"/><text class="pat" x="374.5" y="131.0" text-anchor="middle">P</text>
+<text x="362.5" y="123.0" text-anchor="end">Тацуми PA</text>
+<rect class="pa" x="264.2" y="138.5" width="14" height="14" rx="2"/><text class="pat" x="271.2" y="149.5" text-anchor="middle">P</text>
+<text x="235.2" y="149.5" text-anchor="end">Шибаура PA</text>
+<rect class="pa" x="236.8" y="255.5" width="14" height="14" rx="2"/><text class="pat" x="243.8" y="266.5" text-anchor="middle">P</text>
+<text x="229.8" y="266.5" text-anchor="end">Хэйвадзима PA</text>
+<rect class="pa" x="114.2" y="548.0" width="14" height="14" rx="2"/><text class="pat" x="121.2" y="559.0" text-anchor="middle">P</text>
+<text x="133.2" y="567.0" text-anchor="start">Дайкоку PA</text>
+<text class="lab-c1" x="265.0" y="65.0" text-anchor="middle"><tspan x="265.0" dy="0">C1</tspan></text>
+<text class="lab-nc" x="352.5" y="193.0" text-anchor="middle"><tspan x="352.5" dy="0">Новое</tspan><tspan x="352.5" dy="16">кольцо</tspan></text>
+<text class="lab-bay" x="297.5" y="240.0" text-anchor="middle"><tspan x="297.5" dy="0">Ванган</tspan></text>
+<text class="lab-yh" x="202.5" y="352.5" text-anchor="middle"><tspan x="202.5" dy="0">Йокоханэ</tspan></text>
+<text class="lab-mini" x="77.5" y="530.0" text-anchor="middle"><tspan x="77.5" dy="0">Дайкоку</tspan></text>
+<text class="lab-mini" x="42.5" y="590.0" text-anchor="middle"><tspan x="42.5" dy="0">K3</tspan></text>
+<line class="r c1" x1="250" y1="544" x2="272" y2="544"/><text x="280" y="548">C1</text>
+<line class="r nc" x1="250" y1="562" x2="272" y2="562"/><text x="280" y="566">Новое кольцо</text>
+<line class="r bay" x1="250" y1="580" x2="272" y2="580"/><text x="280" y="584">Ванган</text>
+<line class="r yh" x1="250" y1="598" x2="272" y2="598"/><text x="280" y="602">Йокоханэ</text>
+<text x="250" y="622" class="lab-mini">● развязка  P парковка</text>
+</svg>
+<!-- MAP:END --></div>
+        <div class="scroll"><table>
+          <thead><tr><th>Дорога соперника</th><th>Откуда ехать</th><th>Куда поворачивать</th></tr></thead>
+          <tbody>
+            <tr><td>C1 внутреннее кольцо</td><td>въезды Кандабаши, Гиндза, Шиба-коэн, Касумигасэки (внутреннее); парковка Шибаура: линия Дайба → линия Ханэда «в центр» выводит прямо на кольцо</td><td>на развилках держитесь C1</td></tr>
+            <tr><td>C1 внешнее кольцо</td><td>те же въезды (внешнее)</td><td>держитесь C1</td></tr>
+            <tr><td>Новое кольцо: по часовой</td><td>парковки Хакодзаки, Шибаура; въезды Фукудзуми, Шиохама, Синономэ, Дайба</td><td>Фукагава «из центра» → на Ванган «на запад» → на линию Дайба → на линию Ханэда «в центр» → C1 внутреннее → снова на Фукагаву</td></tr>
+            <tr><td>Новое кольцо: против часовой</td><td>парковка Тацуми; въезды Киба, Ариакэ</td><td>Фукагава «в центр» → C1 внешнее → на линию Ханэда «из центра» → на линию Дайба → на Ванган «на восток» → на Фукагаву</td></tr>
+            <tr><td>Ванган: на запад</td><td>въезды Синономэ, Ринкай-Фукутосин, Ои-Минами; от парковки Хакодзаки: Фукагава «из центра», затем на Ванган «на запад»</td><td>до Дайкоку без поворотов</td></tr>
+            <tr><td>Ванган: на восток</td><td>парковка Дайкоку; въезды Ариакэ, Ои, C2 Ои-Минами</td><td>без поворотов до Тацуми</td></tr>
+            <tr><td>Йокоханэ: в центр</td><td>парковка Хэйвадзима (в центр); въезды Кацусима, Ханэда, Хама-Кавасаки, Шиоири, Намамуги</td><td>держитесь линии Ханэда</td></tr>
+            <tr><td>Йокоханэ: из центра</td><td>парковка Хэйвадзима (из центра); въезды Шибаура, Кацусима, Ханэда, Асада</td><td>без поворотов</td></tr>
+          </tbody>
+        </table></div>
+        <p>Названия развязок на схеме (Хакодзаки JCT, Тацуми JCT и др.) поставлены по реальной схеме дорог <span class="badge">не проверено</span>; ориентируйтесь на названия линий.</p>
+      </div>
     </details>
     <details class="ref" id="ref-glossary">
       <summary>Словарь</summary>
-      <div><p class="placeholder">Раздел заполнится позже.</p></div>
+      <div>
+        <p>Названия — как в русском патче v1.3 (Хипонг). Имена соперников и команд патч оставляет латиницей.</p>
+        <div class="scroll"><table>
+          <thead><tr><th>В игре</th><th>English</th><th>Что это</th></tr></thead>
+          <tbody>
+            <tr><td>ENJOY / ВЫЗОВ</td><td>ENJOY / CHALLENGE</td><td>режим древа ПЕРК: всё открыто / открывается по этапам</td></tr>
+            <tr><td>ДЕРЕВО ПЕРК</td><td>PERK TREE</td><td>ветки ТЮНИНГ, ПЕРК, ВОДИТЕЛЬ и древа марок; всё за BP</td></tr>
+            <tr><td>CP / BP</td><td>CP / BP</td><td>деньги / очки для древа ПЕРК</td></tr>
+            <tr><td>ДИЛЕР, ГАРАЖ, КОЛЛЕКЦИЯ</td><td>DEALER, GARAGE, COLLECTION</td><td>покупка машин, настройка, ваши машины и продажа</td></tr>
+            <tr><td>ДОП. ПРАВИЛА</td><td>ADDITIONAL RULES</td><td>+50 % CP ценой перегрева и износа шин</td></tr>
+            <tr><td>Услуги перегонщика</td><td>Valet Service</td><td>переезд между парковками без конца ночи</td></tr>
+            <tr><td>АВТОПИЛОТ</td><td>AUTOPILOT</td><td>автоматическая езда по трассе</td></tr>
+            <tr><td>ДАЛЬНИЙ ПРОХОД</td><td>LONG RUN</td><td>бонус за пройденные за ночь километры</td></tr>
+            <tr><td>Возрождение легенды, Возвращение бастардов, Подъём нового поколения</td><td>Rebirth of the Legend, Return of the Bastards, Rise of the New Generation</td><td>три ветки сюжета в каждом этапе</td></tr>
+            <tr><td>парковка Хакодзаки</td><td>Hakozaki Parking Area</td><td>так парковки названы на карте</td></tr>
+            <tr><td>C1 внутреннее / внешнее кольцо</td><td>C1 Inner / Outer Loop</td><td>центральное кольцо</td></tr>
+            <tr><td>Новое кольцо: по часовой / против часовой</td><td>New Circular Route Right / Left Turn</td><td>большое кольцо через Фукагаву, Ванган, Дайбу и Ханэду</td></tr>
+          </tbody>
+        </table></div>
+      </div>
     </details>
   </section>
 </main>
@@ -461,8 +1342,11 @@
 <footer>
   <div class="checker" aria-hidden="true"></div>
   <div class="wrap">
-    <p>Черновик: шаги и время пока заглушки.</p>
-    <p>Время — оценка: сумма неотмеченных шагов, весь сюжет ≈ 21 ч по HowLongToBeat.</p>
+    <p>Для версии игры 1.6.x, режим ENJOY. Время — оценка: ≈ 4,5 минуты на заезд вместе с поиском соперника, боссы в 1,5 раза дольше; весь маршрут ≈ 23,5 ч (HowLongToBeat для основного сюжета: 21,35 ч).</p>
+    <p>Источники: спидран R-0109 <a href="https://www.youtube.com/watch?v=snnrXWvyKME" target="_blank" rel="noopener">1.5.0, 4:29:12</a> (видео к шагам) и его таблица маршрута 1.2.1;
+      таблицы игры с <a href="https://ddm999.github.io/txr25info/raw/" target="_blank" rel="noopener">txr25info</a>;
+      <a href="https://wikiwiki.jp/syutokou/" target="_blank" rel="noopener">wikiwiki.jp/syutokou</a>, <a href="https://al-gest.com/shutoko-battle/" target="_blank" rel="noopener">al-gest.com</a>, gamerch;
+      видео HokiHoshi и CallumDeGr8; Steam-гайды grey; интерактивная карта <a href="https://tokyoxtremeracer.fandom.com/wiki/Map:Tokyo_Xtreme_Racer_2025" target="_blank" rel="noopener">fandom</a>; русский патч v1.3 (Хипонг).</p>
   </div>
 </footer>
 
