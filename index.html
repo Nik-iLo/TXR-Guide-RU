@@ -190,6 +190,46 @@
   .map { color: var(--text); --map-bg: var(--surface); }
   .map svg { display: block; width: 100%; max-width: 400px; height: auto; margin: .5rem auto; }
 
+  /* Tree infographics: numbered path, mini-map, BP plan */
+  .path { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; padding: 0; }
+  details.ref .path li { margin: 0; }
+  .path li {
+    display: inline-flex; align-items: center; gap: .4rem; padding: .2rem .65rem .2rem .25rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+  }
+  .path b { font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .num {
+    flex: none; display: inline-grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%;
+    background: var(--accent); color: var(--accent-text); font-weight: 700; font-size: .85rem;
+  }
+  .path-sum { margin: .25rem 0 .5rem; }
+  figure.tree { margin: .5rem 0 1rem; }
+  figure.tree figcaption { color: var(--muted); font-size: .9rem; margin-top: .25rem; }
+  .tree-svg { display: block; width: 100%; height: auto; margin: 0 auto; font-family: inherit; }
+  .tree-svg .e { fill: none; stroke: var(--line); stroke-width: 1.5; }
+  .tree-svg .e.on { stroke: var(--accent); stroke-width: 3; }
+  .tree-svg .n rect { fill: var(--surface-2); stroke: var(--line); }
+  .tree-svg .n text { fill: var(--muted); font-size: 11px; }
+  .tree-svg .n .l1 { font-weight: 600; font-size: 12px; }
+  .tree-svg .n.on rect { fill: var(--accent); stroke: var(--accent); }
+  .tree-svg .n.on text { fill: var(--accent-text); }
+  .tree-svg .n.later rect { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+  .tree-svg .n.later text { fill: var(--text); }
+  .tree-svg circle { fill: var(--accent-strong); stroke: var(--surface); stroke-width: 2; }
+  .tree-svg .n .b { fill: var(--accent-text); font-size: 11px; font-weight: 700; }
+  .tree-svg .hd { fill: var(--text); font-size: 11px; font-weight: 600; }
+  .bp-plan { list-style: none; padding: 0 !important; margin: .5rem 0; counter-reset: bp; }
+  .bp-plan li {
+    counter-increment: bp; display: grid; grid-template-columns: 1fr auto; gap: .15rem .75rem;
+    padding: .45rem 0; border-bottom: 1px solid var(--line); margin: 0 !important;
+  }
+  .bp-name::before { content: counter(bp) ". "; color: var(--accent-strong); font-weight: 700; }
+  .bp-num { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  .bp-bar { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .bp-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent-strong)); }
+  .bp-cum { color: var(--muted); font-size: .85rem; text-align: right; font-variant-numeric: tabular-nums; }
+
   footer { color: var(--muted); font-size: .95rem; padding: 1rem 0 2rem; }
   footer p { margin: .35rem 0; }
 
@@ -379,7 +419,7 @@
             <label><input type="checkbox"><span class="step-title">Купите машину этапа 1: CIVIC TYPE R (EK9) &#x27;99</span></label>
             <span class="step-min"></span>
           </div>
-          <dl class="info"><dt>Машина</dt><dd>CIVIC TYPE R (EK9) &#x27;99</dd><dt>Как</dt><dd>EK9: 14 BP в древе Honda и 2 700 000 CP. Спидран взял RX-8 Type S (SE3P) '03 (51 BP, 2 980 000 CP), BRZ GT (ZC6) '16 тоже хороший вариант. Старую машину можно продать: КОЛЛЕКЦИЯ → машина → ПРОДАТЬ (нужна вторая машина; ту, на которой едете, продать нельзя). Дальше копите BP и CP на R35 (этап 2).</dd></dl>
+          <dl class="info"><dt>Машина</dt><dd>CIVIC TYPE R (EK9) &#x27;99</dd><dt>Как</dt><dd>EK9: 14 BP в древе Honda и 2 700 000 CP. Спидран взял RX-8 Type S (SE3P) '03 (51 BP, 2 980 000 CP), BRZ GT (ZC6) '16 тоже хороший вариант. Старую машину можно продать: КОЛЛЕКЦИЯ → машина → ПРОДАТЬ (нужна вторая машина; ту, на которой едете, продать нельзя). Дальше BP: «В центре внимания» и «Услуги перегонщика», потом копите на R35 (<a href="#ref-perks">план BP</a>).</dd></dl>
         </li>
         <li class="step" id="s1-02" data-min="20">
           <div class="step-row">
@@ -501,7 +541,7 @@
             <label><input type="checkbox"><span class="step-title">Купите NISSAN GT-R Premium edition (R35) &#x27;17</span></label>
             <span class="step-min"></span>
           </div>
-          <dl class="info"><dt>Машина</dt><dd>NISSAN GT-R Premium edition (R35) &#x27;17</dd><dt>Как</dt><dd>Нужно 321 BP на цепочку NISSAN (180SX → R32 → R33 → R34 → R35 '17) и 10 350 000 CP; «Лимит CP» LV1 (бесплатно в ENJOY) поднимает потолок кошелька выше 10 млн. Спидран купил её на 26-й игровой день и ездил на ней до конца. Уровни тюнинга (BP) переносятся, детали покупаются за CP заново.</dd></dl>
+          <dl class="info"><dt>Машина</dt><dd>NISSAN GT-R Premium edition (R35) &#x27;17</dd><dt>Как</dt><dd>Нужно 321 BP на цепочку NISSAN (180SX → R32 → R33 → R34 → R35 '17, <a href="#tree-nissan">схема древа</a>) и 10 350 000 CP; «Лимит CP» LV1 (бесплатно в ENJOY) поднимает потолок кошелька выше 10 млн. Спидран купил её на 26-й игровой день и ездил на ней до конца. Уровни тюнинга (BP) переносятся, детали покупаются за CP заново.</dd></dl>
         </li>
         <li class="step" id="s2-03" data-min="5">
           <div class="step-row">
@@ -1160,6 +1200,65 @@
             <tr><td>Этап 2</td><td>NISSAN GT-R Premium edition (R35) '17</td><td>321 (180SX → R32 → R33 → R34 → R35)</td><td>10 350 000</td><td>самая быстрая машина игры по трём независимым гайдам; спидран купил её на 26-й день и не менял до конца</td></tr>
           </tbody>
         </table></div>
+        <h3 id="tree-nissan">Как открыть R35 '17: древо NISSAN</h3>
+<!-- TREE:nissan:BEGIN -->
+<ol class="path"><li><span class="num">1</span> 180SX TYPE X w/SUPER HICAS (KRPS13) &#x27;96 <b>14 BP</b></li><li><span class="num">2</span> SKYLINE GT-R V-spec II (BNR32) &#x27;94 <b>56 BP</b></li><li><span class="num">3</span> SKYLINE GT-R V-spec (BCNR33) &#x27;97 <b>66 BP</b></li><li><span class="num">4</span> SKYLINE GT-R V-spec II (BNR34) &#x27;00 <b>76 BP</b></li><li><span class="num">5</span> NISSAN GT-R Premium edition (R35) &#x27;17 <b>109 BP</b></li></ol>
+<p class="path-sum">Всего 321 BP. Остальные машины NISSAN для сюжета не нужны, в том числе соседние R35 '14 и T-spec '24 с той же ценой в BP.</p>
+<figure class="tree"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 366 526" role="img" aria-label="Древо NISSAN: путь к R35 &#x27;17 за 321 BP" class="tree-svg" style="max-width:366px">
+<path class="e" d="M43 50 V60 H43 V70"/>
+<path class="e" d="M43 50 V60 H113 V186"/>
+<path class="e on" d="M43 50 V60 H183 V186"/>
+<path class="e" d="M43 108 V118 H43 V128"/>
+<path class="e" d="M43 166 V176 H43 V186"/>
+<path class="e" d="M113 224 V234 H113 V244"/>
+<path class="e" d="M113 282 V292 H113 V302"/>
+<path class="e" d="M113 340 V350 H113 V360"/>
+<path class="e on" d="M183 224 V234 H183 V244"/>
+<path class="e on" d="M183 282 V292 H183 V302"/>
+<path class="e" d="M183 340 V350 H183 V418"/>
+<path class="e on" d="M183 340 V350 H253 V418"/>
+<path class="e" d="M183 340 V350 H323 V418"/>
+<path class="e" d="M113 398 V408 H113 V476"/>
+<path class="e" d="M183 456 V466 H183 V476"/>
+<g class="n on"><rect x="12" y="12" width="62" height="38" rx="7"/><text x="43" y="28" text-anchor="middle" class="l1">180SX</text><text x="43" y="42" text-anchor="middle" class="l2">14 BP</text>
+<circle cx="14" cy="14" r="9"/><text x="14" y="18" text-anchor="middle" class="b">1</text>
+</g>
+<g class="n"><rect x="12" y="70" width="62" height="38" rx="7"/><text x="43" y="86" text-anchor="middle" class="l1">S13</text><text x="43" y="100" text-anchor="middle" class="l2">21 BP</text>
+</g>
+<g class="n"><rect x="12" y="128" width="62" height="38" rx="7"/><text x="43" y="144" text-anchor="middle" class="l1">S14</text><text x="43" y="158" text-anchor="middle" class="l2">37 BP</text>
+</g>
+<g class="n"><rect x="12" y="186" width="62" height="38" rx="7"/><text x="43" y="202" text-anchor="middle" class="l1">S15</text><text x="43" y="216" text-anchor="middle" class="l2">56 BP</text>
+</g>
+<g class="n"><rect x="82" y="186" width="62" height="38" rx="7"/><text x="113" y="202" text-anchor="middle" class="l1">Z32</text><text x="113" y="216" text-anchor="middle" class="l2">56 BP</text>
+</g>
+<g class="n"><rect x="82" y="244" width="62" height="38" rx="7"/><text x="113" y="260" text-anchor="middle" class="l1">Z33</text><text x="113" y="274" text-anchor="middle" class="l2">66 BP</text>
+</g>
+<g class="n"><rect x="82" y="302" width="62" height="38" rx="7"/><text x="113" y="318" text-anchor="middle" class="l1">Z34</text><text x="113" y="332" text-anchor="middle" class="l2">76 BP</text>
+</g>
+<g class="n on"><rect x="152" y="186" width="62" height="38" rx="7"/><text x="183" y="202" text-anchor="middle" class="l1">R32</text><text x="183" y="216" text-anchor="middle" class="l2">56 BP</text>
+<circle cx="154" cy="188" r="9"/><text x="154" y="192" text-anchor="middle" class="b">2</text>
+</g>
+<g class="n on"><rect x="152" y="244" width="62" height="38" rx="7"/><text x="183" y="260" text-anchor="middle" class="l1">R33</text><text x="183" y="274" text-anchor="middle" class="l2">66 BP</text>
+<circle cx="154" cy="246" r="9"/><text x="154" y="250" text-anchor="middle" class="b">3</text>
+</g>
+<g class="n on"><rect x="152" y="302" width="62" height="38" rx="7"/><text x="183" y="318" text-anchor="middle" class="l1">R34</text><text x="183" y="332" text-anchor="middle" class="l2">76 BP</text>
+<circle cx="154" cy="304" r="9"/><text x="154" y="308" text-anchor="middle" class="b">4</text>
+</g>
+<g class="n"><rect x="82" y="360" width="62" height="38" rx="7"/><text x="113" y="376" text-anchor="middle" class="l1">RZ34</text><text x="113" y="390" text-anchor="middle" class="l2">87 BP</text>
+</g>
+<g class="n"><rect x="82" y="476" width="62" height="38" rx="7"/><text x="113" y="492" text-anchor="middle" class="l1">S30</text><text x="113" y="506" text-anchor="middle" class="l2">121 BP</text>
+</g>
+<g class="n"><rect x="152" y="418" width="62" height="38" rx="7"/><text x="183" y="434" text-anchor="middle" class="l1">R35 &#x27;14</text><text x="183" y="448" text-anchor="middle" class="l2">109 BP</text>
+</g>
+<g class="n"><rect x="152" y="476" width="62" height="38" rx="7"/><text x="183" y="492" text-anchor="middle" class="l1">C10</text><text x="183" y="506" text-anchor="middle" class="l2">121 BP</text>
+</g>
+<g class="n on"><rect x="222" y="418" width="62" height="38" rx="7"/><text x="253" y="434" text-anchor="middle" class="l1">R35 &#x27;17</text><text x="253" y="448" text-anchor="middle" class="l2">109 BP</text>
+<circle cx="224" cy="420" r="9"/><text x="224" y="424" text-anchor="middle" class="b">5</text>
+</g>
+<g class="n"><rect x="292" y="418" width="62" height="38" rx="7"/><text x="323" y="434" text-anchor="middle" class="l1">R35 &#x27;24</text><text x="323" y="448" text-anchor="middle" class="l2">109 BP</text>
+</g>
+</svg><figcaption>Вкладка МАШИНА → NISSAN. Каждая машина открывается, только когда открыта предыдущая по линии. Расстояния условные, порядок и колонки как в игре.</figcaption></figure>
+<!-- TREE:nissan:END -->
         <h3>Не лучше ли машина ещё сильнее?</h3>
         <p>Для сюжета — нет. Гайды, которые сравнивают машины, ставят R35 первой, LFA (37 500 000 CP) второй и медленнее. Сравнения R35 '17 с T-spec '24 (21 910 000 CP) мы не нашли <span class="badge">не проверено</span>. Главное ограничение — BP, а не CP: каждый уровень детали сначала открывается за BP, потом покупается за CP, и на новой машине детали покупаются заново. Поэтому лишние CP выгоднее вложить в детали R35, чем в новую машину.</p>
         <h3>Продажа</h3>
@@ -1197,15 +1296,104 @@
     <details class="ref" id="ref-perks">
       <summary>Перки и BP</summary>
       <div>
-        <p>BP дают за победы над соперниками (машины трафика дают только CP). BP — главное узкое место, поэтому тратьте их в таком порядке:</p>
-        <ol>
-          <li>Машина этапа 1: EK9, 14 BP.</li>
-          <li>Один атакующий навык (слот C — всего один навык): «В центре внимания», «Секрет первопроходца» или «Боевой запал». Это набор спидрана 1.2.1; после патча 1.0.2 навыки ослабили, но они по-прежнему сильные <span class="badge">не проверено на 1.6</span>.</li>
-          <li>«Услуги перегонщика», 62 BP: переезд между парковками без конца ночи.</li>
-          <li>Цепочка NISSAN до R35 '17: 321 BP.</li>
-          <li>После R35: слоты навыков B (21 BP) и A (37 BP), все три навыка до LV5 (по 109 BP), уровни деталей по таблице «Детали и тюнинг», NITRO.</li>
-        </ol>
-        <p>Порядок — наша рекомендация: сначала то, что ускоряет каждую ночь, потом R35. Навыки ставятся в ГАРАЖЕ («НИТРО И НАВЫКИ»).</p>
+        <p>BP дают за победы над соперниками (машины трафика дают только CP). BP — главное узкое место, поэтому тратьте их в таком порядке: сначала то, что ускоряет каждую ночь, потом R35 (это наша рекомендация). Полоски — доля BP каждой покупки.</p>
+<!-- TREE:bp:BEGIN -->
+<ol class="bp-plan"><li><span class="bp-name">CIVIC TYPE R (EK9) &#x27;99 <small>этап 1</small></span><span class="bp-num">14 BP</span><span class="bp-bar" aria-hidden="true"><i style="width:4.4%"></i></span><span class="bp-cum">всего 14</span></li><li><span class="bp-name">«В центре внимания» LV1 + «Усиление атаки G» <small>этап 1</small></span><span class="bp-num">16 BP</span><span class="bp-bar" aria-hidden="true"><i style="width:5.0%"></i></span><span class="bp-cum">всего 30</span></li><li><span class="bp-name">«Услуги перегонщика» <small>этап 1–2</small></span><span class="bp-num">62 BP</span><span class="bp-bar" aria-hidden="true"><i style="width:19.3%"></i></span><span class="bp-cum">всего 92</span></li><li><span class="bp-name">Цепочка NISSAN до R35 &#x27;17 <small>этап 2</small></span><span class="bp-num">321 BP</span><span class="bp-bar" aria-hidden="true"><i style="width:100.0%"></i></span><span class="bp-cum">всего 413</span></li><li><span class="bp-name">Слоты навыков B и A <small>после R35</small></span><span class="bp-num">58 BP</span><span class="bp-bar" aria-hidden="true"><i style="width:18.1%"></i></span><span class="bp-cum">всего 471</span></li><li><span class="bp-name">Три навыка до LV5 <small>после R35</small></span><span class="bp-num">319 BP</span><span class="bp-bar" aria-hidden="true"><i style="width:99.4%"></i></span><span class="bp-cum">всего 790</span></li></ol>
+<p class="path-sum">До R35 уходит 413 BP. Дальше BP идут в уровни деталей и NITRO (раздел «Детали и тюнинг»).</p>
+<!-- TREE:bp:END -->
+        <h3 id="tree-atk">Атакующий навык</h3>
+        <p>Слот C вмещает один навык. Набор спидрана 1.2.1 — «В центре внимания», «Секрет первопроходца» и «Боевой запал»; после патча 1.0.2 навыки ослабили, но они по-прежнему сильные <span class="badge">не проверено на 1.6</span>.</p>
+<!-- TREE:atk:BEGIN -->
+<ol class="path"><li><span class="num">1</span> «Усиление атаки G» <b>8 BP</b></li><li><span class="num">2</span> «В центре внимания» LV1 <b>8 BP</b></li></ol>
+<p class="path-sum">Сейчас 16 BP. «Боевой запал» и «Секрет первопроходца» висят под «В центре внимания» LV1, поэтому первым всегда берётся он. После R35: все три навыка до LV5, ещё 319 BP (обведены).</p>
+<figure class="tree"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 556" role="img" aria-label="Атакующая часть древа ВОДИТЕЛЬ: что открыть сначала и что потом" class="tree-svg" style="max-width:296px">
+<text class="hd" x="43" y="22" text-anchor="middle">Усиление</text>
+<text class="hd" x="43" y="34" text-anchor="middle">атаки</text>
+<text class="hd" x="113" y="22" text-anchor="middle">В центре</text>
+<text class="hd" x="113" y="34" text-anchor="middle">внимания</text>
+<text class="hd" x="183" y="22" text-anchor="middle">Боевой</text>
+<text class="hd" x="183" y="34" text-anchor="middle">запал</text>
+<text class="hd" x="253" y="22" text-anchor="middle">Секрет</text>
+<text class="hd" x="253" y="34" text-anchor="middle">первопроходца</text>
+<path class="e" d="M43 138 V148 H43 V158"/>
+<path class="e on" d="M43 138 V148 H113 V158"/>
+<path class="e" d="M43 196 V206 H43 V216"/>
+<path class="e" d="M43 254 V264 H43 V274"/>
+<path class="e" d="M43 312 V322 H43 V332"/>
+<path class="e" d="M43 370 V380 H43 V390"/>
+<path class="e" d="M43 428 V438 H43 V448"/>
+<path class="e" d="M43 486 V496 H43 V506"/>
+<path class="e on" d="M113 196 V206 H113 V216"/>
+<path class="e on" d="M113 196 V206 H183 V216"/>
+<path class="e on" d="M113 254 V264 H113 V274"/>
+<path class="e on" d="M113 312 V322 H113 V332"/>
+<path class="e on" d="M183 254 V264 H183 V274"/>
+<path class="e on" d="M183 254 V264 H253 V274"/>
+<path class="e on" d="M183 312 V322 H183 V332"/>
+<path class="e on" d="M183 370 V380 H183 V390"/>
+<path class="e on" d="M253 312 V322 H253 V332"/>
+<path class="e on" d="M253 370 V380 H253 V390"/>
+<path class="e on" d="M253 428 V438 H253 V448"/>
+<path class="e on" d="M113 370 V380 H113 V390"/>
+<path class="e on" d="M183 428 V438 H183 V448"/>
+<path class="e on" d="M253 486 V496 H253 V506"/>
+<g class="n"><rect x="12" y="42" width="62" height="38" rx="7"/><text x="43" y="58" text-anchor="middle" class="l1">Атака H</text><text x="43" y="72" text-anchor="middle" class="l2">0 BP</text>
+</g>
+<g class="n on"><rect x="12" y="100" width="62" height="38" rx="7"/><text x="43" y="116" text-anchor="middle" class="l1">Атака G</text><text x="43" y="130" text-anchor="middle" class="l2">8 BP</text>
+<circle cx="14" cy="102" r="9"/><text x="14" y="106" text-anchor="middle" class="b">1</text>
+</g>
+<g class="n"><rect x="12" y="158" width="62" height="38" rx="7"/><text x="43" y="174" text-anchor="middle" class="l1">Атака F</text><text x="43" y="188" text-anchor="middle" class="l2">14 BP</text>
+</g>
+<g class="n"><rect x="12" y="216" width="62" height="38" rx="7"/><text x="43" y="232" text-anchor="middle" class="l1">Атака E</text><text x="43" y="246" text-anchor="middle" class="l2">21 BP</text>
+</g>
+<g class="n"><rect x="12" y="274" width="62" height="38" rx="7"/><text x="43" y="290" text-anchor="middle" class="l1">Атака D</text><text x="43" y="304" text-anchor="middle" class="l2">29 BP</text>
+</g>
+<g class="n"><rect x="12" y="332" width="62" height="38" rx="7"/><text x="43" y="348" text-anchor="middle" class="l1">Атака C</text><text x="43" y="362" text-anchor="middle" class="l2">37 BP</text>
+</g>
+<g class="n"><rect x="12" y="390" width="62" height="38" rx="7"/><text x="43" y="406" text-anchor="middle" class="l1">Атака B</text><text x="43" y="420" text-anchor="middle" class="l2">46 BP</text>
+</g>
+<g class="n"><rect x="12" y="448" width="62" height="38" rx="7"/><text x="43" y="464" text-anchor="middle" class="l1">Атака A</text><text x="43" y="478" text-anchor="middle" class="l2">56 BP</text>
+</g>
+<g class="n on"><rect x="82" y="158" width="62" height="38" rx="7"/><text x="113" y="174" text-anchor="middle" class="l1">LV1</text><text x="113" y="188" text-anchor="middle" class="l2">8 BP</text>
+<circle cx="84" cy="160" r="9"/><text x="84" y="164" text-anchor="middle" class="b">2</text>
+</g>
+<g class="n later"><rect x="82" y="216" width="62" height="38" rx="7"/><text x="113" y="232" text-anchor="middle" class="l1">LV2</text><text x="113" y="246" text-anchor="middle" class="l2">14 BP</text>
+</g>
+<g class="n later"><rect x="82" y="274" width="62" height="38" rx="7"/><text x="113" y="290" text-anchor="middle" class="l1">LV3</text><text x="113" y="304" text-anchor="middle" class="l2">21 BP</text>
+</g>
+<g class="n later"><rect x="152" y="216" width="62" height="38" rx="7"/><text x="183" y="232" text-anchor="middle" class="l1">LV1</text><text x="183" y="246" text-anchor="middle" class="l2">8 BP</text>
+</g>
+<g class="n later"><rect x="152" y="274" width="62" height="38" rx="7"/><text x="183" y="290" text-anchor="middle" class="l1">LV2</text><text x="183" y="304" text-anchor="middle" class="l2">14 BP</text>
+</g>
+<g class="n later"><rect x="152" y="332" width="62" height="38" rx="7"/><text x="183" y="348" text-anchor="middle" class="l1">LV3</text><text x="183" y="362" text-anchor="middle" class="l2">21 BP</text>
+</g>
+<g class="n later"><rect x="222" y="274" width="62" height="38" rx="7"/><text x="253" y="290" text-anchor="middle" class="l1">LV1</text><text x="253" y="304" text-anchor="middle" class="l2">8 BP</text>
+</g>
+<g class="n later"><rect x="222" y="332" width="62" height="38" rx="7"/><text x="253" y="348" text-anchor="middle" class="l1">LV2</text><text x="253" y="362" text-anchor="middle" class="l2">14 BP</text>
+</g>
+<g class="n later"><rect x="222" y="390" width="62" height="38" rx="7"/><text x="253" y="406" text-anchor="middle" class="l1">LV3</text><text x="253" y="420" text-anchor="middle" class="l2">21 BP</text>
+</g>
+<g class="n"><rect x="12" y="506" width="62" height="38" rx="7"/><text x="43" y="522" text-anchor="middle" class="l1">Атака A</text><text x="43" y="536" text-anchor="middle" class="l2">77 BP</text>
+</g>
+<g class="n later"><rect x="82" y="332" width="62" height="38" rx="7"/><text x="113" y="348" text-anchor="middle" class="l1">LV4</text><text x="113" y="362" text-anchor="middle" class="l2">29 BP</text>
+</g>
+<g class="n later"><rect x="82" y="390" width="62" height="38" rx="7"/><text x="113" y="406" text-anchor="middle" class="l1">LV5</text><text x="113" y="420" text-anchor="middle" class="l2">37 BP</text>
+</g>
+<g class="n later"><rect x="152" y="390" width="62" height="38" rx="7"/><text x="183" y="406" text-anchor="middle" class="l1">LV4</text><text x="183" y="420" text-anchor="middle" class="l2">29 BP</text>
+</g>
+<g class="n later"><rect x="152" y="448" width="62" height="38" rx="7"/><text x="183" y="464" text-anchor="middle" class="l1">LV5</text><text x="183" y="478" text-anchor="middle" class="l2">37 BP</text>
+</g>
+<g class="n later"><rect x="222" y="448" width="62" height="38" rx="7"/><text x="253" y="464" text-anchor="middle" class="l1">LV4</text><text x="253" y="478" text-anchor="middle" class="l2">29 BP</text>
+</g>
+<g class="n later"><rect x="222" y="506" width="62" height="38" rx="7"/><text x="253" y="522" text-anchor="middle" class="l1">LV5</text><text x="253" y="536" text-anchor="middle" class="l2">37 BP</text>
+</g>
+</svg><figcaption>Вкладка ВОДИТЕЛЬ, колонки атаки. Между «Усиление атаки» и навыками в игре есть ещё колонки с другими навыками, здесь они скрыты. Навык ставится в ГАРАЖЕ («НИТРО И НАВЫКИ»).</figcaption></figure>
+<!-- TREE:atk:END -->
+        <h3 id="tree-valet">«Услуги перегонщика»: переезд между парковками без конца ночи</h3>
+<!-- TREE:valet:BEGIN -->
+<ol class="path"><li><span class="num">1</span> «Скидка на тюнинг» LV1 <b>бесплатно в ENJOY</b></li><li><span class="num">2</span> «Сервис на парковке» LV1 <b>бесплатно в ENJOY</b></li><li><span class="num">3</span> «Услуги перегонщика» <b>62 BP</b></li></ol>
+<p class="path-sum">Вкладка ПЕРК. Первые два узла ENJOY открывает сам, платите только 62 BP. В режиме ВЫЗОВ цепочка стоит 90 BP.</p>
+<!-- TREE:valet:END -->
         <h3>Деньги</h3>
         <ul>
           <li>Фармить не нужно: всё на маршруте покупается на награды за сюжетных соперников.</li>
@@ -1427,8 +1615,18 @@ text{fill:currentColor;font-size:12px}
     var panel = el.closest('[role="tabpanel"]');
     return document.getElementById(panel ? panel.getAttribute("aria-labelledby") : "tab-route");
   }
-  selectTab(tabFor(location.hash), false);
-  window.addEventListener("hashchange", function () { selectTab(tabFor(location.hash), false); });
+  // A link into Справка (e.g. #tree-nissan) switches the tab and unfolds the section it sits in.
+  function reveal(hash) {
+    selectTab(tabFor(hash), false);
+    var el = hash && hash.length > 1 && document.getElementById(hash.slice(1));
+    var box = el && el.closest("details");
+    if (box && !box.open) {
+      box.open = true;
+      el.scrollIntoView();
+    }
+  }
+  reveal(location.hash);
+  window.addEventListener("hashchange", function () { reveal(location.hash); });
 
   // Steps and totals
   var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
