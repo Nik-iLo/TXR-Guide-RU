@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokyo Xtreme Racer (2025): сюжет до титров</title>
+<meta name="description" content="Короткий маршрут по сюжету Tokyo Xtreme Racer (2025) для новичков: кого побеждать, на чём ездить, сколько осталось.">
+<meta name="color-scheme" content="dark light">
+<script>
+  try {
+    var t = localStorage.getItem("txr-guide-ru:theme");
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+<style>
+  :root {
+    --bg: #111418;
+    --surface: #1a1f25;
+    --surface-2: #232a32;
+    --line: #333c46;
+    --text: #e9ecef;
+    --muted: #a9b2bc;
+    --accent: #ff8a3d;
+    --accent-text: #111418;
+    --done: #7d8792;
+    --red: #ff5c5c;
+    --check-a: #e9ecef;
+    --check-b: #111418;
+    --map-road: #a9b2bc;
+    --map-label: #e9ecef;
+    --map-accent: #ff8a3d;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --surface-2: #f0f1f3;
+    --line: #d5d9de;
+    --text: #15191d;
+    --muted: #535b64;
+    --accent: #b34100;
+    --accent-text: #ffffff;
+    --done: #6a727b;
+    --red: #c21f1f;
+    --check-a: #15191d;
+    --check-b: #fafafa;
+    --map-road: #535b64;
+    --map-label: #15191d;
+    --map-accent: #b34100;
+    color-scheme: light;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 1.0625rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--accent); }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 52rem; margin: 0 auto; padding: 0 1rem; }
+  .checker {
+    height: 8px;
+    background:
+      conic-gradient(var(--check-a) 25%, var(--check-b) 0 50%, var(--check-a) 0 75%, var(--check-b) 0)
+      0 0 / 16px 16px;
+    opacity: .85;
+  }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* Header */
+  header.top { padding: 1.25rem 0 1rem; }
+  .top-row { display: flex; gap: 1rem; align-items: flex-start; justify-content: space-between; }
+  h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 .25rem; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 0; }
+  button {
+    font: inherit; color: inherit; cursor: pointer;
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: .5rem;
+    padding: .45rem .8rem; min-height: 44px;
+  }
+  button:hover { border-color: var(--accent); }
+  .btn-accent { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+  .theme-btn { white-space: nowrap; flex: none; }
+
+  /* Tach-style progress bar */
+  .tach { margin: 1rem 0 .25rem; }
+  .tach-meta { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+  .tach-left { font-weight: 600; }
+  .tach-count { color: var(--muted); }
+  .bar {
+    position: relative; height: 14px; margin-top: .35rem;
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 3px; overflow: hidden;
+  }
+  .bar::before {
+    content: ""; position: absolute; inset: 0 0 0 85%;
+    background: color-mix(in srgb, var(--red) 22%, transparent);
+  }
+  .bar-fill {
+    position: absolute; inset: 0 auto 0 0; width: 0;
+    background: var(--accent); transition: width .35s ease-out;
+  }
+  .bar::after {
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--bg) calc(10% - 1px) 10%);
+    opacity: .55; pointer-events: none;
+  }
+  .bar.small { height: 8px; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: .25rem; margin-top: 1rem; border-bottom: 1px solid var(--line); }
+  .tab {
+    border: 1px solid transparent; border-bottom: 0; border-radius: .5rem .5rem 0 0;
+    background: none; padding: .55rem 1rem; color: var(--muted); font-weight: 600; margin-bottom: -1px;
+  }
+  .tab[aria-selected="true"] { color: var(--text); background: var(--bg); border-color: var(--line); box-shadow: inset 0 3px 0 var(--accent); }
+  .panel { padding: 1.25rem 0 2rem; }
+  .panel:focus { outline: none; }
+
+  /* Next step card */
+  .next {
+    background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--accent);
+    border-radius: .75rem; padding: 1rem 1.25rem 1.1rem; margin-bottom: 1.75rem;
+  }
+  .next-label { margin: 0; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; }
+  .next-title { font-size: 1.35rem; line-height: 1.3; margin: .25rem 0 .5rem; }
+  .next-stage { color: var(--muted); margin: 0 0 .5rem; }
+  .next-actions { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; margin-top: .9rem; }
+  .next-done { display: none; }
+  .next.is-finished .next-body { display: none; }
+  .next.is-finished .next-done { display: block; }
+
+  dl.info { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; margin: 0; }
+  dl.info dt { color: var(--muted); }
+  dl.info dd { margin: 0; }
+
+  /* Stages */
+  .stage { margin: 0 0 1.75rem; }
+  .stage-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .stage h2 { font-size: 1.25rem; margin: 0; }
+  .stage-left { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .stage.is-done h2::after { content: " ✓"; color: var(--accent); }
+  .stage-note { color: var(--muted); margin: .35rem 0 0; }
+  ol.steps { list-style: none; margin: .75rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .step { border-bottom: 1px solid var(--line); padding: .6rem 0; }
+  .step-row { display: flex; gap: .75rem; align-items: flex-start; }
+  .step-row label { flex: 1; display: flex; gap: .75rem; align-items: flex-start; cursor: pointer; }
+  .step input[type="checkbox"] {
+    flex: none; width: 1.35rem; height: 1.35rem; margin: .15rem 0 0; accent-color: var(--accent); cursor: pointer;
+  }
+  .step-title { font-weight: 600; }
+  .step-min { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .step .info { margin: .35rem 0 0 2.1rem; font-size: .95rem; }
+  .step.is-done .step-title { color: var(--done); text-decoration: line-through; }
+  .step.is-done .info { display: none; }
+  .step.is-next { box-shadow: inset 4px 0 0 var(--accent); padding-left: .6rem; }
+
+  .reset { margin-top: 1rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; color: var(--muted); }
+
+  /* Reference */
+  details.ref { background: var(--surface); border: 1px solid var(--line); border-radius: .6rem; margin: 0 0 .75rem; }
+  details.ref > summary { cursor: pointer; padding: .75rem 1rem; font-weight: 600; font-size: 1.1rem; }
+  details.ref > div { padding: 0 1rem 1rem; }
+  .placeholder { color: var(--muted); font-style: italic; }
+
+  footer { color: var(--muted); font-size: .95rem; padding: 1rem 0 2rem; }
+  footer p { margin: .35rem 0; }
+
+  @media (max-width: 30rem) {
+    h1 { font-size: 1.35rem; }
+    .top-row { flex-direction: column; }
+    dl.info { grid-template-columns: 1fr; gap: 0; }
+    dl.info dd { margin-bottom: .3rem; }
+    .step .info { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+  @media print {
+    :root, :root[data-theme="light"] {
+      --bg: #fff; --surface: #fff; --surface-2: #fff; --line: #999; --text: #000; --muted: #333;
+      --accent: #000; --done: #555; --check-a: #000; --check-b: #fff;
+      --map-road: #333; --map-label: #000; --map-accent: #000;
+    }
+    body { font-size: 11pt; }
+    .theme-btn, .tabs, .next-actions, .reset, .no-print { display: none !important; }
+    .panel[hidden] { display: block !important; }
+    .next { break-inside: avoid; border-left-width: 3px; }
+    .step { break-inside: avoid; }
+    .step.is-done .info { display: block; }
+    details.ref > div { display: block !important; }
+    a { color: #000; }
+    a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; word-break: break-all; }
+  }
+</style>
+</head>
+<body>
+<div class="checker" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <div>
+        <h1>Tokyo Xtreme Racer (2025): сюжет до титров</h1>
+        <p class="sub">Самый короткий путь по основной истории для новичка. Отмечайте пройденное, остальное посчитается само.</p>
+      </div>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false">Светлая тема</button>
+    </div>
+    <div class="tach" id="total">
+      <div class="tach-meta">
+        <span class="tach-left" id="total-left" aria-live="polite">≈ 21 ч 20 мин осталось</span>
+        <span class="tach-count" id="total-count"></span>
+      </div>
+      <div class="bar" role="progressbar" aria-labelledby="total-left" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="bar-fill" id="total-fill"></div>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Разделы">
+      <button type="button" class="tab" role="tab" id="tab-route" aria-controls="route" aria-selected="true">Маршрут</button>
+      <button type="button" class="tab" role="tab" id="tab-ref" aria-controls="ref" aria-selected="false" tabindex="-1">Справка</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel" id="route" role="tabpanel" aria-labelledby="tab-route" tabindex="-1">
+    <article class="next" id="next" aria-live="polite">
+      <p class="next-label">Следующий шаг</p>
+      <div class="next-body">
+        <h2 class="next-title" id="next-title">—</h2>
+        <p class="next-stage" id="next-stage"></p>
+        <div id="next-info"></div>
+        <div class="next-actions">
+          <button type="button" class="btn-accent" id="next-tick">Готово, дальше</button>
+          <a href="#" id="next-jump">Показать в списке</a>
+        </div>
+      </div>
+      <div class="next-done">
+        <h2 class="next-title">Сюжет пройден</h2>
+        <p>Все шаги отмечены. Поздравляем!</p>
+      </div>
+    </article>
+
+    <!-- PLACEHOLDER: steps and minutes are filled in by step 09. Minutes split 21.35 h (HowLongToBeat, main story)
+         across the stages by the in-game days each stage takes in the 1.5.0 RTA. -->
+    <section class="stage" id="stage-0" aria-labelledby="stage-0-h">
+      <div class="stage-head">
+        <h2 id="stage-0-h">Начало: C1</h2>
+        <span class="stage-left" data-stage-left></span>
+      </div>
+      <p class="stage-note">В игре это часть этапа 1.</p>
+      <div class="bar small" aria-hidden="true"><div class="bar-fill" data-stage-fill></div></div>
+      <ol class="steps">
+        <li class="step" id="s0-01" data-min="40">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 0.1</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info">
+            <dt>Где начать</dt><dd class="placeholder">заполнится позже</dd>
+            <dt>Машина</dt><dd class="placeholder">заполнится позже</dd>
+            <dt>Перки</dt><dd class="placeholder">заполнится позже</dd>
+          </dl>
+        </li>
+        <li class="step" id="s0-02" data-min="39">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 0.2</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info">
+            <dt>Где начать</dt><dd class="placeholder">заполнится позже</dd>
+          </dl>
+        </li>
+        <li class="step" id="s0-03" data-min="39">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 0.3</span></label>
+            <span class="step-min"></span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="stage" id="stage-1" aria-labelledby="stage-1-h">
+      <div class="stage-head">
+        <h2 id="stage-1-h">Этап 1</h2>
+        <span class="stage-left" data-stage-left></span>
+      </div>
+      <div class="bar small" aria-hidden="true"><div class="bar-fill" data-stage-fill></div></div>
+      <ol class="steps">
+        <li class="step" id="s1-01" data-min="80">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 1.1</span></label>
+            <span class="step-min"></span>
+          </div>
+          <dl class="info">
+            <dt>Где начать</dt><dd class="placeholder">заполнится позже</dd>
+            <dt>Машина</dt><dd class="placeholder">заполнится позже</dd>
+          </dl>
+        </li>
+        <li class="step" id="s1-02" data-min="80">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 1.2</span></label>
+            <span class="step-min"></span>
+          </div>
+        </li>
+        <li class="step" id="s1-03" data-min="75">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 1.3</span></label>
+            <span class="step-min"></span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="stage" id="stage-2" aria-labelledby="stage-2-h">
+      <div class="stage-head">
+        <h2 id="stage-2-h">Этап 2</h2>
+        <span class="stage-left" data-stage-left></span>
+      </div>
+      <div class="bar small" aria-hidden="true"><div class="bar-fill" data-stage-fill></div></div>
+      <ol class="steps">
+        <li class="step" id="s2-01" data-min="74">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 2.1</span></label>
+            <span class="step-min"></span>
+          </div>
+        </li>
+        <li class="step" id="s2-02" data-min="74">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 2.2</span></label>
+            <span class="step-min"></span>
+          </div>
+        </li>
+        <li class="step" id="s2-03" data-min="74">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 2.3</span></label>
+            <span class="step-min"></span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="stage" id="stage-3" aria-labelledby="stage-3-h">
+      <div class="stage-head">
+        <h2 id="stage-3-h">Этап 3</h2>
+        <span class="stage-left" data-stage-left></span>
+      </div>
+      <div class="bar small" aria-hidden="true"><div class="bar-fill" data-stage-fill></div></div>
+      <ol class="steps">
+        <li class="step" id="s3-01" data-min="87">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 3.1</span></label>
+            <span class="step-min"></span>
+          </div>
+        </li>
+        <li class="step" id="s3-02" data-min="87">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 3.2</span></label>
+            <span class="step-min"></span>
+          </div>
+        </li>
+        <li class="step" id="s3-03" data-min="87">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 3.3</span></label>
+            <span class="step-min"></span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="stage" id="stage-4" aria-labelledby="stage-4-h">
+      <div class="stage-head">
+        <h2 id="stage-4-h">Этап 4</h2>
+        <span class="stage-left" data-stage-left></span>
+      </div>
+      <div class="bar small" aria-hidden="true"><div class="bar-fill" data-stage-fill></div></div>
+      <ol class="steps">
+        <li class="step" id="s4-01" data-min="92">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 4.1</span></label>
+            <span class="step-min"></span>
+          </div>
+        </li>
+        <li class="step" id="s4-02" data-min="92">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 4.2</span></label>
+            <span class="step-min"></span>
+          </div>
+        </li>
+        <li class="step" id="s4-03" data-min="91">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 4.3</span></label>
+            <span class="step-min"></span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="stage" id="stage-5" aria-labelledby="stage-5-h">
+      <div class="stage-head">
+        <h2 id="stage-5-h">Этап 5</h2>
+        <span class="stage-left" data-stage-left></span>
+      </div>
+      <div class="bar small" aria-hidden="true"><div class="bar-fill" data-stage-fill></div></div>
+      <ol class="steps">
+        <li class="step" id="s5-01" data-min="57">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 5.1</span></label>
+            <span class="step-min"></span>
+          </div>
+        </li>
+        <li class="step" id="s5-02" data-min="57">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 5.2</span></label>
+            <span class="step-min"></span>
+          </div>
+        </li>
+        <li class="step" id="s5-03" data-min="56">
+          <div class="step-row">
+            <label><input type="checkbox"><span class="step-title">Шаг-заглушка 5.3: титры</span></label>
+            <span class="step-min"></span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <div class="reset">
+      <button type="button" id="reset">Сбросить отметки</button>
+      <span>Отметки хранятся только в этом браузере.</span>
+    </div>
+  </section>
+
+  <section class="panel" id="ref" role="tabpanel" aria-labelledby="tab-ref" tabindex="-1">
+    <h2 class="sr-only">Справка</h2>
+    <details class="ref" id="ref-cars">
+      <summary>Машины</summary>
+      <div><p class="placeholder">Раздел заполнится позже.</p></div>
+    </details>
+    <details class="ref" id="ref-parts">
+      <summary>Детали и тюнинг</summary>
+      <div><p class="placeholder">Раздел заполнится позже.</p></div>
+    </details>
+    <details class="ref" id="ref-perks">
+      <summary>Перки</summary>
+      <div><p class="placeholder">Раздел заполнится позже.</p></div>
+    </details>
+    <details class="ref" id="ref-map">
+      <summary>Карта</summary>
+      <div><p class="placeholder">Раздел заполнится позже.</p></div>
+    </details>
+    <details class="ref" id="ref-glossary">
+      <summary>Словарь</summary>
+      <div><p class="placeholder">Раздел заполнится позже.</p></div>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="checker" aria-hidden="true"></div>
+  <div class="wrap">
+    <p>Черновик: шаги и время пока заглушки.</p>
+    <p>Время — оценка: сумма неотмеченных шагов, весь сюжет ≈ 21 ч по HowLongToBeat.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var KEY_TICKS = "txr-guide-ru:ticks";
+  var KEY_THEME = "txr-guide-ru:theme";
+  var root = document.documentElement;
+
+  function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function save(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+  function drop(key) { try { localStorage.removeItem(key); } catch (e) {} }
+
+  // Time: "≈ 3 ч 20 мин осталось", rounded to 5 min.
+  function fmt(min) {
+    if (min <= 0) return "готово";
+    var m = Math.max(5, Math.round(min / 5) * 5);
+    var h = Math.floor(m / 60), r = m % 60;
+    var s = h ? h + " ч" + (r ? " " + r + " мин" : "") : r + " мин";
+    return "≈ " + s + " осталось";
+  }
+  function plural(n, one, few, many) {
+    var a = n % 10, b = n % 100;
+    if (a === 1 && b !== 11) return one;
+    if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few;
+    return many;
+  }
+
+  // Theme
+  var themeBtn = document.getElementById("theme-toggle");
+  function applyTheme(t) {
+    root.setAttribute("data-theme", t);
+    themeBtn.textContent = t === "dark" ? "Светлая тема" : "Тёмная тема";
+    themeBtn.setAttribute("aria-pressed", t === "light" ? "true" : "false");
+  }
+  applyTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark");
+  themeBtn.addEventListener("click", function () {
+    var t = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    applyTheme(t);
+    save(KEY_THEME, t);
+  });
+
+  // Tabs
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function selectTab(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () {
+      selectTab(tab, false);
+      if (history.replaceState) history.replaceState(null, "", "#" + tab.getAttribute("aria-controls"));
+    });
+    tab.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { e.preventDefault(); selectTab(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+  function tabFor(hash) {
+    var el = hash && document.getElementById(hash.slice(1));
+    if (!el) return tabs[0];
+    var panel = el.closest('[role="tabpanel"]');
+    return document.getElementById(panel ? panel.getAttribute("aria-labelledby") : "tab-route");
+  }
+  selectTab(tabFor(location.hash), false);
+  window.addEventListener("hashchange", function () { selectTab(tabFor(location.hash), false); });
+
+  // Steps and totals
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
+  var stages = Array.prototype.slice.call(document.querySelectorAll(".stage"));
+  var ticks = {};
+  try { (JSON.parse(load(KEY_TICKS)) || []).forEach(function (id) { ticks[id] = true; }); } catch (e) {}
+
+  steps.forEach(function (li) {
+    var box = li.querySelector('input[type="checkbox"]');
+    box.checked = !!ticks[li.id];
+    li.querySelector(".step-min").textContent = li.dataset.min + " мин";
+    box.addEventListener("change", function () { setTick(li, box.checked); });
+  });
+
+  function setTick(li, on) {
+    li.querySelector('input[type="checkbox"]').checked = on;
+    if (on) ticks[li.id] = true; else delete ticks[li.id];
+    save(KEY_TICKS, JSON.stringify(steps.filter(function (s) { return ticks[s.id]; }).map(function (s) { return s.id; })));
+    update();
+  }
+
+  var nextCard = document.getElementById("next");
+  var nextStep = null;
+
+  function update() {
+    var total = 0, left = 0, done = 0;
+    nextStep = null;
+    steps.forEach(function (li) {
+      var m = Number(li.dataset.min) || 0, on = !!ticks[li.id];
+      total += m;
+      if (on) done++; else { left += m; if (!nextStep) nextStep = li; }
+      li.classList.toggle("is-done", on);
+      li.classList.remove("is-next");
+    });
+    stages.forEach(function (sec) {
+      var t = 0, l = 0;
+      sec.querySelectorAll(".step").forEach(function (li) {
+        var m = Number(li.dataset.min) || 0;
+        t += m; if (!ticks[li.id]) l += m;
+      });
+      sec.querySelector("[data-stage-left]").textContent = fmt(l);
+      sec.querySelector("[data-stage-fill]").style.width = (t ? 100 * (t - l) / t : 0) + "%";
+      sec.classList.toggle("is-done", l === 0);
+    });
+    var pct = total ? Math.round(100 * (total - left) / total) : 0;
+    document.getElementById("total-left").textContent = left ? fmt(left) : "Сюжет пройден";
+    document.getElementById("total-count").textContent =
+      done + " из " + steps.length + " " + plural(steps.length, "шага", "шагов", "шагов") + " · " + pct + "%";
+    document.getElementById("total-fill").style.width = pct + "%";
+    document.querySelector('#total [role="progressbar"]').setAttribute("aria-valuenow", String(pct));
+    renderNext();
+  }
+
+  function renderNext() {
+    nextCard.classList.toggle("is-finished", !nextStep);
+    if (!nextStep) return;
+    nextStep.classList.add("is-next");
+    var stage = nextStep.closest(".stage");
+    document.getElementById("next-title").textContent = nextStep.querySelector(".step-title").textContent;
+    document.getElementById("next-stage").textContent =
+      stage.querySelector("h2").textContent + " · " + nextStep.dataset.min + " мин";
+    var info = document.getElementById("next-info");
+    info.textContent = "";
+    var dl = nextStep.querySelector("dl.info");
+    if (dl) info.appendChild(dl.cloneNode(true));
+    document.getElementById("next-jump").setAttribute("href", "#" + nextStep.id);
+  }
+
+  document.getElementById("next-tick").addEventListener("click", function () {
+    if (nextStep) setTick(nextStep, true);
+  });
+
+  document.getElementById("reset").addEventListener("click", function () {
+    if (!window.confirm("Снять все отметки? Это нельзя отменить.")) return;
+    ticks = {};
+    drop(KEY_TICKS);
+    steps.forEach(function (li) { li.querySelector('input[type="checkbox"]').checked = false; });
+    update();
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
