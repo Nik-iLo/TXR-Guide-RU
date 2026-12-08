@@ -20,15 +20,15 @@
     --line: #333c46;
     --text: #e9ecef;
     --muted: #a9b2bc;
-    --accent: #ff8a3d;
+    --accent: #a78bfa;
+    --accent-strong: #c4b5fd;
     --accent-text: #111418;
     --done: #7d8792;
-    --red: #ff5c5c;
     --check-a: #e9ecef;
     --check-b: #111418;
     --map-road: #a9b2bc;
     --map-label: #e9ecef;
-    --map-accent: #ff8a3d;
+    --map-accent: #a78bfa;
     color-scheme: dark;
   }
   :root[data-theme="light"] {
@@ -38,15 +38,15 @@
     --line: #d5d9de;
     --text: #15191d;
     --muted: #535b64;
-    --accent: #b34100;
+    --accent: #6d28d9;
+    --accent-strong: #5b21b6;
     --accent-text: #ffffff;
     --done: #6a727b;
-    --red: #c21f1f;
     --check-a: #15191d;
     --check-b: #fafafa;
     --map-road: #535b64;
     --map-label: #15191d;
-    --map-accent: #b34100;
+    --map-accent: #6d28d9;
     color-scheme: light;
   }
   *, *::before, *::after { box-sizing: border-box; }
@@ -66,7 +66,7 @@
     background:
       conic-gradient(var(--check-a) 25%, var(--check-b) 0 50%, var(--check-a) 0 75%, var(--check-b) 0)
       0 0 / 16px 16px;
-    opacity: .85;
+    opacity: .3;
   }
   .sr-only {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -94,22 +94,23 @@
   .tach-count { color: var(--muted); }
   .bar {
     position: relative; height: 14px; margin-top: .35rem;
-    background: var(--surface-2); border: 1px solid var(--line); border-radius: 3px; overflow: hidden;
-  }
-  .bar::before {
-    content: ""; position: absolute; inset: 0 0 0 85%;
-    background: color-mix(in srgb, var(--red) 22%, transparent);
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; overflow: hidden;
   }
   .bar-fill {
-    position: absolute; inset: 0 auto 0 0; width: 0;
-    background: var(--accent); transition: width .35s ease-out;
+    position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit;
+    background: linear-gradient(90deg, var(--accent), var(--accent-strong)); transition: width .5s ease-out;
   }
-  .bar::after {
-    content: ""; position: absolute; inset: 0;
-    background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--bg) calc(10% - 1px) 10%);
-    opacity: .55; pointer-events: none;
+  .bar.small { height: 6px; margin-top: .5rem; }
+
+  /* Stage milestones under the total bar */
+  .miles { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 0; padding: 0; font-size: .875rem; }
+  .miles a {
+    display: inline-block; padding: .2rem .6rem; border: 1px solid var(--line); border-radius: 999px;
+    color: var(--muted); text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap;
   }
-  .bar.small { height: 8px; }
+  .miles a:hover { border-color: var(--accent); color: var(--text); }
+  .miles .is-current a { border-color: var(--accent); color: var(--text); }
+  .miles .is-done a { color: var(--accent-strong); border-color: transparent; background: var(--surface-2); }
 
   /* Tabs */
   .tabs { display: flex; gap: .25rem; margin-top: 1rem; border-bottom: 1px solid var(--line); }
@@ -123,10 +124,11 @@
 
   /* Next step card */
   .next {
-    background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-left: 4px solid var(--accent);
     border-radius: .75rem; padding: 1rem 1.25rem 1.1rem; margin-bottom: 1.75rem;
   }
-  .next-label { margin: 0; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; }
+  .next-label { margin: 0; color: var(--accent-strong); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; }
   .next-title { font-size: 1.35rem; line-height: 1.3; margin: .25rem 0 .5rem; }
   .next-stage { color: var(--muted); margin: 0 0 .5rem; }
   .next-actions { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; margin-top: .9rem; }
@@ -143,8 +145,9 @@
   .stage-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
   .stage h2 { font-size: 1.25rem; margin: 0; }
   .stage-left { color: var(--muted); font-variant-numeric: tabular-nums; }
-  .stage.is-done h2::after { content: " ✓"; color: var(--accent); }
+  .stage.is-done h2::after { content: " ✓"; color: var(--accent-strong); }
   .stage-note { color: var(--muted); margin: .35rem 0 0; }
+  .stage-note.stage-mid { font-size: .9rem; }
   ol.steps { list-style: none; margin: .75rem 0 0; padding: 0; border-top: 1px solid var(--line); }
   .step { border-bottom: 1px solid var(--line); padding: .6rem 0; }
   .step-row { display: flex; gap: .75rem; align-items: flex-start; }
@@ -155,9 +158,14 @@
   .step-title { font-weight: 600; }
   .step-min { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .step .info { margin: .35rem 0 0 2.1rem; font-size: .95rem; }
+  .step .info dd { color: var(--muted); }
   .step.is-done .step-title { color: var(--done); text-decoration: line-through; }
   .step.is-done .info { display: none; }
-  .step.is-next { box-shadow: inset 4px 0 0 var(--accent); padding-left: .6rem; }
+  .step.is-next {
+    box-shadow: inset 3px 0 0 var(--accent); padding-left: .6rem;
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
+  }
+  .step.is-next .info dd { color: var(--text); }
 
   .reset { margin-top: 1rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; color: var(--muted); }
 
@@ -198,11 +206,11 @@
   @media print {
     :root, :root[data-theme="light"] {
       --bg: #fff; --surface: #fff; --surface-2: #fff; --line: #999; --text: #000; --muted: #333;
-      --accent: #000; --done: #555; --check-a: #000; --check-b: #fff;
+      --accent: #000; --accent-strong: #000; --done: #555; --check-a: #000; --check-b: #fff;
       --map-road: #333; --map-label: #000; --map-accent: #000;
     }
     body { font-size: 11pt; }
-    .theme-btn, .tabs, .next-actions, .reset, .no-print { display: none !important; }
+    .theme-btn, .tabs, .miles, .next-actions, .reset, .no-print { display: none !important; }
     .panel[hidden] { display: block !important; }
     .next { break-inside: avoid; border-left-width: 3px; }
     .step { break-inside: avoid; }
@@ -220,18 +228,19 @@
     <div class="top-row">
       <div>
         <h1>Tokyo Xtreme Racer (2025): сюжет до финала</h1>
-        <p class="sub">Самый короткий путь по основной истории для новичка. Отмечайте пройденное, остальное посчитается само.</p>
+        <p class="sub">Весь основной сюжет за один длинный стрим: <span id="plan-total">≈ 23 ч 30 мин</span> спокойной игры по этому списку, с запасом на повторные попытки у боссов. Отмечайте пройденное, остальное посчитается само.</p>
       </div>
       <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false">Светлая тема</button>
     </div>
     <div class="tach" id="total">
       <div class="tach-meta">
-        <span class="tach-left" id="total-left" aria-live="polite">≈ 21 ч 20 мин осталось</span>
+        <span class="tach-left" id="total-left" aria-live="polite">≈ 23 ч 30 мин осталось</span>
         <span class="tach-count" id="total-count"></span>
       </div>
       <div class="bar" role="progressbar" aria-labelledby="total-left" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <div class="bar-fill" id="total-fill"></div>
       </div>
+      <ol class="miles" id="miles" aria-label="Этапы"></ol>
     </div>
     <div class="tabs" role="tablist" aria-label="Разделы">
       <button type="button" class="tab" role="tab" id="tab-route" aria-controls="route" aria-selected="true">Маршрут</button>
@@ -250,7 +259,7 @@
           <li><strong>Идите по списку.</strong> Карточка «Следующий шаг» показывает первый неотмеченный шаг: где искать соперника, откуда выезжать, что для него нужно. Этап засчитывается только по побеждённым лидерам команд, поэтому с середины игры просто отметьте пройденное и продолжайте.</li>
           <li><strong>Машины: три покупки.</strong> Стартовая → CIVIC TYPE R (EK9) '99 в этапе 1 → NISSAN GT-R Premium edition (R35) '17, как только хватит 321 BP и 10 350 000 CP (обычно в этапе 2). На R35 доезжайте до конца, лишние CP вкладывайте в её детали.</li>
           <li><strong>Как находить соперников.</strong> На КАРТЕ нажмите на задание: игра покажет, где нужный соперник, даже если он ещё не открыт. Выезжайте с ближайшей парковки или въезда (колонка «Откуда ехать»), а не из гаража наугад.</li>
-          <li><strong>Время у шагов — оценка</strong> для новичка, который идёт по этому списку: примерно 4–5 минут на заезд с поиском соперника, боссы дольше. Сумма неотмеченных шагов — сколько осталось.</li>
+          <li><strong>Время у шагов — спокойная оценка</strong> для новичка, который идёт по этому списку: примерно 4–5 минут на заезд с поиском соперника, у боссов заложены повторные попытки. Сумма неотмеченных шагов — сколько осталось.</li>
         </ol>
         <p><strong>Видео.</strong> У каждой команды и босса есть ссылки на спидран R-0109 (версия 1.5.0, 4:29:12): он побеждает ровно те же 39 команд и тех же боссов, что и этот маршрут. Смотрите, где искать соперников и как проходить повороты. Покупки, тюнинг и перки из видео не повторяйте: это свежая «НОВАЯ ИГРА» в ENJOY и очень опытный пилот. Ссылка «подъезд» — момент, когда он выезжает за соперником, «бой» — начало гонки, «лидер» — гонка с лидером команды.</p>
       </div>
@@ -280,7 +289,7 @@
         <span class="stage-left" data-stage-left></span>
       </div>
       <p class="stage-note">В игре это часть этапа 1. Открываются только дороги C1.</p>
-      <p class="stage-note">Если вы уже прошли начало (открылись Новое кольцо, Ванган и Йокоханэ), отметьте весь раздел и переходите к этапу 1.</p>
+      <p class="stage-note stage-mid">Если вы уже прошли начало (открылись Новое кольцо, Ванган и Йокоханэ), отметьте весь раздел и переходите к этапу 1.</p>
       <div class="bar small" aria-hidden="true"><div class="bar-fill" data-stage-fill></div></div>
       <ol class="steps">
         <li class="step" id="s0-01" data-min="5">
@@ -299,14 +308,14 @@
         </li>
         <li class="step" id="s0-03" data-min="20">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду CHALLENGERS (5 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду CHALLENGERS: 5 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>C1, оба направления</dd><dt>Откуда ехать</dt><dd>въезд Кандабаши (C1 внутреннее кольцо)</dd><dt>Условие</dt><dd>Первая гонка — обучающая, без трафика; проигрыш просто повторяет её.</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=52" target="_blank" rel="noopener">подъезд 0:00:52</a> · <a href="https://youtu.be/snnrXWvyKME?t=762" target="_blank" rel="noopener">лидер 0:12:42</a></dd></dl>
         </li>
         <li class="step" id="s0-04" data-min="20">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду DEPARTURES (5 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду DEPARTURES: 5 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>C1 внешнее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=264" target="_blank" rel="noopener">подъезд 0:04:24</a> · <a href="https://youtu.be/snnrXWvyKME?t=362" target="_blank" rel="noopener">бой 0:06:02</a> · <a href="https://youtu.be/snnrXWvyKME?t=618" target="_blank" rel="noopener">лидер 0:10:18</a></dd></dl>
@@ -327,7 +336,7 @@
         </li>
         <li class="step" id="s0-07" data-min="20">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду ROLLING GUY (5 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду ROLLING GUY: 5 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>C1 внутреннее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внутреннее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=1000" target="_blank" rel="noopener">подъезд 0:16:40</a> · <a href="https://youtu.be/snnrXWvyKME?t=1302" target="_blank" rel="noopener">лидер 0:21:42</a></dd></dl>
@@ -362,7 +371,7 @@
         <span class="stage-left" data-stage-left></span>
       </div>
       <p class="stage-note">Нужно 2 из 3 команд в «Возрождение легенды» и «Возвращение бастардов», 2 из 4 в «Подъём нового поколения», и все 5 боссов.</p>
-      <p class="stage-note">Если вы уже в этапе 1: засчитываются только побеждённые лидеры команд. Отметьте команды, где лидер уже побеждён, и боссов, которых уже прошли; другие команды из того же набора тоже подходят (2 из 3 / 2 из 4).</p>
+      <p class="stage-note stage-mid">Если вы уже в этапе 1: засчитываются только побеждённые лидеры команд. Отметьте команды, где лидер уже побеждён, и боссов, которых уже прошли; другие команды из того же набора тоже подходят (2 из 3 / 2 из 4).</p>
       <div class="bar small" aria-hidden="true"><div class="bar-fill" data-stage-fill></div></div>
       <ol class="steps">
         <li class="step" id="s1-01" data-min="15">
@@ -374,35 +383,35 @@
         </li>
         <li class="step" id="s1-02" data-min="20">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду Fresh Market (4 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду Fresh Market: 4 соперника</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Ванган: на восток</dd><dt>Откуда ехать</dt><dd>парковка Дайкоку; въезды Ариакэ, Ои</dd><dt>Условие</dt><dd>Участник SAGAMI&#x27;S SUMO WRESTLER выезжает только по ВС, ПН, СР и ПТ (игровые дни).</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=1884" target="_blank" rel="noopener">подъезд 0:31:24</a> · <a href="https://youtu.be/snnrXWvyKME?t=2224" target="_blank" rel="noopener">лидер 0:37:04</a></dd></dl>
         </li>
         <li class="step" id="s1-03" data-min="40">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду FAR AWAY (9 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду FAR AWAY: 9 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: против часовой. 3 участника ждут на парковке Тацуми; один из них приводит ещё одного прямо в гонку.</dd><dt>Откуда ехать</dt><dd>парковка Тацуми</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=1986" target="_blank" rel="noopener">подъезд 0:33:06</a> · <a href="https://youtu.be/snnrXWvyKME?t=3202" target="_blank" rel="noopener">лидер 0:53:22</a></dd></dl>
         </li>
         <li class="step" id="s1-04" data-min="25">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду CLAN MAKITA (6 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду CLAN MAKITA: 6 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: по часовой. 2 участника — на парковке Шибаура.</dd><dt>Откуда ехать</dt><dd>парковка Шибаура</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=1462" target="_blank" rel="noopener">подъезд 0:24:22</a> · <a href="https://youtu.be/snnrXWvyKME?t=1538" target="_blank" rel="noopener">бой 0:25:38</a> · <a href="https://youtu.be/snnrXWvyKME?t=3368" target="_blank" rel="noopener">лидер 0:56:08</a></dd></dl>
         </li>
         <li class="step" id="s1-05" data-min="30">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду Roadnauts (7 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду Roadnauts: 7 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: против часовой. Большинство на Новом кольце против часовой, по одному — по часовой и на Йокоханэ в центр.</dd><dt>Откуда ехать</dt><dd>парковка Тацуми; въезды Киба, Ариакэ</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=1630" target="_blank" rel="noopener">подъезд 0:27:10</a> · <a href="https://youtu.be/snnrXWvyKME?t=3544" target="_blank" rel="noopener">лидер 0:59:04</a></dd></dl>
         </li>
         <li class="step" id="s1-06" data-min="25">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду RHYTHM BOX (6 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду RHYTHM BOX: 6 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: в центр. 2 участника — на парковке Хэйвадзима (в центр).</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (в центр)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=1678" target="_blank" rel="noopener">подъезд 0:27:58</a> · <a href="https://youtu.be/snnrXWvyKME?t=3690" target="_blank" rel="noopener">лидер 1:01:30</a></dd></dl>
@@ -430,7 +439,7 @@
         </li>
         <li class="step" id="s1-10" data-min="30">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду INFINITY (7 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду INFINITY: 7 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: из центра. 1 участник — на парковке Хэйвадзима (из центра), 1 — на парковке Хакодзаки.</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (из центра)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=2370" target="_blank" rel="noopener">подъезд 0:39:30</a> · <a href="https://youtu.be/snnrXWvyKME?t=4228" target="_blank" rel="noopener">лидер 1:10:28</a></dd></dl>
@@ -477,7 +486,7 @@
         <span class="stage-left" data-stage-left></span>
       </div>
       <p class="stage-note">Нужно 5 из 8 команд «Возрождение легенды» (среди них CUPID ARROWS, Juicy Heaven, CAT×CAT), 2 из 4 «Возвращение бастардов», 3 из 5 «Подъём нового поколения» и все 8 боссов.</p>
-      <p class="stage-note">Если вы уже в этапе 2: отметьте команды с побеждённым лидером. Наполовину пройденную команду проще добить, чем начинать другую; любые 3 из 5 команд «Подъём нового поколения» подходят. R35 покупайте, как только хватит BP и CP, в любом месте этапа.</p>
+      <p class="stage-note stage-mid">Если вы уже в этапе 2: отметьте команды с побеждённым лидером. Наполовину пройденную команду проще добить, чем начинать другую; любые 3 из 5 команд «Подъём нового поколения» подходят. R35 покупайте, как только хватит BP и CP, в любом месте этапа.</p>
       <div class="bar small" aria-hidden="true"><div class="bar-fill" data-stage-fill></div></div>
       <ol class="steps">
         <li class="step" id="s2-01" data-min="5">
@@ -503,42 +512,42 @@
         </li>
         <li class="step" id="s2-04" data-min="10">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду CAT×CAT (2 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду CAT×CAT: 2 соперника</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: по часовой. 1 участник — на парковке Хакодзаки.</dd><dt>Откуда ехать</dt><dd>парковка Хакодзаки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=4898" target="_blank" rel="noopener">подъезд 1:21:38</a> · <a href="https://youtu.be/snnrXWvyKME?t=5572" target="_blank" rel="noopener">лидер 1:32:52</a></dd></dl>
         </li>
         <li class="step" id="s2-05" data-min="15">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду M_O_E (3 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду M_O_E: 3 соперника</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>C1 внутреннее кольцо. Один участник приводит другого прямо в гонку.</dd><dt>Откуда ехать</dt><dd>парковка Шибаура или парковка Хакодзаки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=6170" target="_blank" rel="noopener">подъезд 1:42:50</a> · <a href="https://youtu.be/snnrXWvyKME?t=6258" target="_blank" rel="noopener">лидер 1:44:18</a></dd></dl>
         </li>
         <li class="step" id="s2-06" data-min="20">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду Juicy Heaven (4 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду Juicy Heaven: 4 соперника</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: против часовой. 1 участник — на парковке Хакодзаки.</dd><dt>Откуда ехать</dt><dd>парковка Хакодзаки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=4980" target="_blank" rel="noopener">подъезд 1:23:00</a> · <a href="https://youtu.be/snnrXWvyKME?t=6392" target="_blank" rel="noopener">лидер 1:46:32</a></dd></dl>
         </li>
         <li class="step" id="s2-07" data-min="35">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду DANJI (8 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду DANJI: 8 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: против часовой</dd><dt>Откуда ехать</dt><dd>парковка Тацуми; въезды Киба, Ариакэ</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=5842" target="_blank" rel="noopener">подъезд 1:37:22</a> · <a href="https://youtu.be/snnrXWvyKME?t=6606" target="_blank" rel="noopener">лидер 1:50:06</a></dd></dl>
         </li>
         <li class="step" id="s2-08" data-min="15">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду DESIRE (3 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду DESIRE: 3 соперника</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>C1 внешнее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=5970" target="_blank" rel="noopener">подъезд 1:39:30</a> · <a href="https://youtu.be/snnrXWvyKME?t=6712" target="_blank" rel="noopener">лидер 1:51:52</a></dd></dl>
         </li>
         <li class="step" id="s2-09" data-min="25">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду CUPID ARROWS (6 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду CUPID ARROWS: 6 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: против часовой. 1 участник — на парковке Тацуми.</dd><dt>Откуда ехать</dt><dd>парковка Тацуми</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=4614" target="_blank" rel="noopener">подъезд 1:16:54</a> · <a href="https://youtu.be/snnrXWvyKME?t=6914" target="_blank" rel="noopener">лидер 1:55:14</a></dd></dl>
@@ -552,21 +561,21 @@
         </li>
         <li class="step" id="s2-11" data-min="50">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду STRONG FORMATION (11 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду STRONG FORMATION: 11 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: по часовой. 5 участников — на парковке Хакодзаки; часть приходит цепочкой.</dd><dt>Откуда ехать</dt><dd>парковка Хакодзаки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=4858" target="_blank" rel="noopener">подъезд 1:20:58</a> · <a href="https://youtu.be/snnrXWvyKME?t=7142" target="_blank" rel="noopener">лидер 1:59:02</a></dd></dl>
         </li>
         <li class="step" id="s2-12" data-min="25">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду RACING STORM (6 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду RACING STORM: 6 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: по часовой. 2 участника — на парковке Шибаура.</dd><dt>Откуда ехать</dt><dd>парковка Шибаура</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=4736" target="_blank" rel="noopener">подъезд 1:18:56</a> · <a href="https://youtu.be/snnrXWvyKME?t=7214" target="_blank" rel="noopener">лидер 2:00:14</a></dd></dl>
         </li>
         <li class="step" id="s2-13" data-min="30">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду TWISTER (7 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду TWISTER: 7 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: по часовой. 3 участника — на парковке Шибаура.</dd><dt>Откуда ехать</dt><dd>парковка Шибаура</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=4662" target="_blank" rel="noopener">подъезд 1:17:42</a> · <a href="https://youtu.be/snnrXWvyKME?t=7278" target="_blank" rel="noopener">лидер 2:01:18</a></dd></dl>
@@ -587,7 +596,7 @@
         </li>
         <li class="step" id="s2-16" data-min="25">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду MACHINE RANGERS (6 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду MACHINE RANGERS: 6 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: в центр. 3 участника — на парковке Хэйвадзима (в центр).</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (в центр)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=4478" target="_blank" rel="noopener">подъезд 1:14:38</a> · <a href="https://youtu.be/snnrXWvyKME?t=7510" target="_blank" rel="noopener">лидер 2:05:10</a></dd></dl>
@@ -655,7 +664,7 @@
         <span class="stage-left" data-stage-left></span>
       </div>
       <p class="stage-note">Нужно 3 из 4 команд «Возрождение легенды» и «Подъём нового поколения» (RINGS и Aquarium можно пропустить), все 3 команды «Возвращение бастардов» и все боссы.</p>
-      <p class="stage-note">Если вы уже в этапе 3: отметьте команды с побеждённым лидером и пройденных боссов. Если вы уже начали RINGS или Aquarium, их можно взять вместо любой другой команды той же ветки.</p>
+      <p class="stage-note stage-mid">Если вы уже в этапе 3: отметьте команды с побеждённым лидером и пройденных боссов. Если вы уже начали RINGS или Aquarium, их можно взять вместо любой другой команды той же ветки.</p>
       <div class="bar small" aria-hidden="true"><div class="bar-fill" data-stage-fill></div></div>
       <ol class="steps">
         <li class="step" id="s3-01" data-min="10">
@@ -667,49 +676,49 @@
         </li>
         <li class="step" id="s3-02" data-min="20">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду COOL ENERGY (5 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду COOL ENERGY: 5 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: в центр. Один участник приводит другого прямо в гонку.</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (в центр)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=8874" target="_blank" rel="noopener">подъезд 2:27:54</a> · <a href="https://youtu.be/snnrXWvyKME?t=9360" target="_blank" rel="noopener">лидер 2:36:00</a></dd></dl>
         </li>
         <li class="step" id="s3-03" data-min="30">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду KNIFE AND FORKS (7 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду KNIFE AND FORKS: 7 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: в центр</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (в центр)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=8536" target="_blank" rel="noopener">подъезд 2:22:16</a> · <a href="https://youtu.be/snnrXWvyKME?t=9518" target="_blank" rel="noopener">лидер 2:38:38</a></dd></dl>
         </li>
         <li class="step" id="s3-04" data-min="20">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду FAMILY BUSINESS (5 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду FAMILY BUSINESS: 5 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>C1 внешнее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=8226" target="_blank" rel="noopener">подъезд 2:17:06</a> · <a href="https://youtu.be/snnrXWvyKME?t=9602" target="_blank" rel="noopener">лидер 2:40:02</a></dd></dl>
         </li>
         <li class="step" id="s3-05" data-min="30">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду HARISEN Chop (7 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду HARISEN Chop: 7 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: из центра. 2 участника — на парковке Хэйвадзима (из центра).</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (из центра)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=7990" target="_blank" rel="noopener">подъезд 2:13:10</a> · <a href="https://youtu.be/snnrXWvyKME?t=9818" target="_blank" rel="noopener">лидер 2:43:38</a></dd></dl>
         </li>
         <li class="step" id="s3-06" data-min="25">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду ROAD CONCERTO (6 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду ROAD CONCERTO: 6 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: в центр</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (в центр)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=8772" target="_blank" rel="noopener">подъезд 2:26:12</a> · <a href="https://youtu.be/snnrXWvyKME?t=9932" target="_blank" rel="noopener">лидер 2:45:32</a></dd></dl>
         </li>
         <li class="step" id="s3-07" data-min="40">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду NAYUTA (9 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду NAYUTA: 9 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: в центр. 5 участников — на парковке Хэйвадзима (в центр).</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (в центр)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=7838" target="_blank" rel="noopener">подъезд 2:10:38</a> · <a href="https://youtu.be/snnrXWvyKME?t=10028" target="_blank" rel="noopener">лидер 2:47:08</a></dd></dl>
         </li>
         <li class="step" id="s3-08" data-min="30">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду TOKIO JUNGLE (7 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду TOKIO JUNGLE: 7 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: по часовой. 2 участника — на парковке Хакодзаки.</dd><dt>Откуда ехать</dt><dd>парковка Хакодзаки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=8164" target="_blank" rel="noopener">подъезд 2:16:04</a> · <a href="https://youtu.be/snnrXWvyKME?t=10132" target="_blank" rel="noopener">лидер 2:48:52</a></dd></dl>
@@ -723,7 +732,7 @@
         </li>
         <li class="step" id="s3-10" data-min="30">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду A.S.F. (7 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду A.S.F.: 7 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: против часовой. 2 участника — на парковке Тацуми; один приводит ещё двоих.</dd><dt>Откуда ехать</dt><dd>парковка Тацуми</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=8060" target="_blank" rel="noopener">подъезд 2:14:20</a> · <a href="https://youtu.be/snnrXWvyKME?t=10272" target="_blank" rel="noopener">лидер 2:51:12</a></dd></dl>
@@ -737,7 +746,7 @@
         </li>
         <li class="step" id="s3-12" data-min="30">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду CHANGING STAGE (7 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду CHANGING STAGE: 7 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>C1 внешнее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=8300" target="_blank" rel="noopener">подъезд 2:18:20</a> · <a href="https://youtu.be/snnrXWvyKME?t=10482" target="_blank" rel="noopener">лидер 2:54:42</a></dd></dl>
@@ -834,7 +843,7 @@
         <span class="stage-left" data-stage-left></span>
       </div>
       <p class="stage-note">Нужны все 8 команд трёх веток и все боссы. HASEGAWA'S ANGELS не нужны.</p>
-      <p class="stage-note">Если вы уже в этапе 4: отметьте команды с побеждённым лидером и пройденных боссов, дальше по списку.</p>
+      <p class="stage-note stage-mid">Если вы уже в этапе 4: отметьте команды с побеждённым лидером и пройденных боссов, дальше по списку.</p>
       <div class="bar small" aria-hidden="true"><div class="bar-fill" data-stage-fill></div></div>
       <ol class="steps">
         <li class="step" id="s4-01" data-min="10">
@@ -846,49 +855,49 @@
         </li>
         <li class="step" id="s4-02" data-min="30">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду Be Legend (7 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду Be Legend: 7 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: в центр. 4 участника — на парковке Хэйвадзима (в центр); один приводит ещё двоих.</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (в центр)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=11556" target="_blank" rel="noopener">подъезд 3:12:36</a> · <a href="https://youtu.be/snnrXWvyKME?t=11914" target="_blank" rel="noopener">лидер 3:18:34</a></dd></dl>
         </li>
         <li class="step" id="s4-03" data-min="40">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду UNLIMITED (9 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду UNLIMITED: 9 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Ванган: на восток</dd><dt>Откуда ехать</dt><dd>парковка Дайкоку</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=12274" target="_blank" rel="noopener">подъезд 3:24:34</a> · <a href="https://youtu.be/snnrXWvyKME?t=12780" target="_blank" rel="noopener">лидер 3:33:00</a></dd></dl>
         </li>
         <li class="step" id="s4-04" data-min="20">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду 2Limit (5 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду 2Limit: 5 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>C1 внешнее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внешнее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=11688" target="_blank" rel="noopener">подъезд 3:14:48</a> · <a href="https://youtu.be/snnrXWvyKME?t=12936" target="_blank" rel="noopener">лидер 3:35:36</a></dd></dl>
         </li>
         <li class="step" id="s4-05" data-min="30">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду CLUB GARUDA (7 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду CLUB GARUDA: 7 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Ванган: на запад. 2 участника — на парковке Дайкоку.</dd><dt>Откуда ехать</dt><dd>парковка Дайкоку</dd><dt>Условие</dt><dd>Задание появляется после GNK Racing, но соперники уже ездят.</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=11242" target="_blank" rel="noopener">подъезд 3:07:22</a> · <a href="https://youtu.be/snnrXWvyKME?t=13042" target="_blank" rel="noopener">лидер 3:37:22</a></dd></dl>
         </li>
         <li class="step" id="s4-06" data-min="25">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду TOP LEVEL (6 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду TOP LEVEL: 6 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: против часовой. 2 участника — на парковке Тацуми.</dd><dt>Откуда ехать</dt><dd>парковка Тацуми</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=11194" target="_blank" rel="noopener">подъезд 3:06:34</a> · <a href="https://youtu.be/snnrXWvyKME?t=13176" target="_blank" rel="noopener">лидер 3:39:36</a></dd></dl>
         </li>
         <li class="step" id="s4-07" data-min="25">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду GNK Racing (6 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду GNK Racing: 6 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>C1 внутреннее кольцо</dd><dt>Откуда ехать</dt><dd>любой въезд C1 (внутреннее кольцо): Кандабаши, Гиндза, Шиба-коэн, Касумигасэки</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=11804" target="_blank" rel="noopener">подъезд 3:16:44</a> · <a href="https://youtu.be/snnrXWvyKME?t=13406" target="_blank" rel="noopener">лидер 3:43:26</a></dd></dl>
         </li>
         <li class="step" id="s4-08" data-min="30">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду Neo Limited (7 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду Neo Limited: 7 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Ванган: на восток</dd><dt>Откуда ехать</dt><dd>парковка Дайкоку; въезды Ариакэ, Ои</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=11216" target="_blank" rel="noopener">подъезд 3:06:56</a> · <a href="https://youtu.be/snnrXWvyKME?t=13502" target="_blank" rel="noopener">лидер 3:45:02</a></dd></dl>
@@ -902,7 +911,7 @@
         </li>
         <li class="step" id="s4-10" data-min="35">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду Free Way (8 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду Free Way: 8 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Новое кольцо: по часовой. 5 участников — на парковке Шибаура.</dd><dt>Откуда ехать</dt><dd>парковка Шибаура</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=11402" target="_blank" rel="noopener">подъезд 3:10:02</a> · <a href="https://youtu.be/snnrXWvyKME?t=13698" target="_blank" rel="noopener">лидер 3:48:18</a></dd></dl>
@@ -1029,7 +1038,7 @@
         <span class="stage-left" data-stage-left></span>
       </div>
       <p class="stage-note">Три команды и цепочка боссов через все ветки до MACHINE LIGHT KING.</p>
-      <p class="stage-note">Если вы уже в этапе 5: отметьте пройденное; цепочка боссов идёт строго по порядку списка.</p>
+      <p class="stage-note stage-mid">Если вы уже в этапе 5: отметьте пройденное; цепочка боссов идёт строго по порядку списка.</p>
       <div class="bar small" aria-hidden="true"><div class="bar-fill" data-stage-fill></div></div>
       <ol class="steps">
         <li class="step" id="s5-01" data-min="10">
@@ -1041,14 +1050,14 @@
         </li>
         <li class="step" id="s5-02" data-min="25">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду ROYAL DREAMS (6 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду ROYAL DREAMS: 6 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Ванган: на запад. Один участник приводит ещё двоих.</dd><dt>Откуда ехать</dt><dd>парковка Дайкоку</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=15100" target="_blank" rel="noopener">подъезд 4:11:40</a> · <a href="https://youtu.be/snnrXWvyKME?t=15280" target="_blank" rel="noopener">лидер 4:14:40</a></dd></dl>
         </li>
         <li class="step" id="s5-03" data-min="45">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду SPEED MASTER (10 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду SPEED MASTER: 10 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: в центр. Часть участников приходит цепочкой.</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (в центр)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=14850" target="_blank" rel="noopener">подъезд 4:07:30</a> · <a href="https://youtu.be/snnrXWvyKME?t=15472" target="_blank" rel="noopener">лидер 4:17:52</a></dd></dl>
@@ -1062,7 +1071,7 @@
         </li>
         <li class="step" id="s5-05" data-min="30">
           <div class="step-row">
-            <label><input type="checkbox"><span class="step-title">Победите команду ASIAN AGES (7 уч.)</span></label>
+            <label><input type="checkbox"><span class="step-title">Победите команду ASIAN AGES: 7 соперников</span></label>
             <span class="step-min"></span>
           </div>
           <dl class="info"><dt>Где искать</dt><dd>Йокоханэ: из центра. 2 участника — на парковке Хэйвадзима (из центра).</dd><dt>Откуда ехать</dt><dd>парковка Хэйвадзима (из центра)</dd><dt>Видео</dt><dd><a href="https://youtu.be/snnrXWvyKME?t=14706" target="_blank" rel="noopener">подъезд 4:05:06</a> · <a href="https://youtu.be/snnrXWvyKME?t=15700" target="_blank" rel="noopener">лидер 4:21:40</a></dd></dl>
@@ -1362,12 +1371,13 @@ text{fill:currentColor;font-size:12px}
   function drop(key) { try { localStorage.removeItem(key); } catch (e) {} }
 
   // Time: "≈ 3 ч 20 мин осталось", rounded to 5 min.
-  function fmt(min) {
-    if (min <= 0) return "готово";
+  function dur(min) {
     var m = Math.max(5, Math.round(min / 5) * 5);
     var h = Math.floor(m / 60), r = m % 60;
-    var s = h ? h + " ч" + (r ? " " + r + " мин" : "") : r + " мин";
-    return "≈ " + s + " осталось";
+    return h ? h + " ч" + (r ? " " + r + " мин" : "") : r + " мин";
+  }
+  function fmt(min) {
+    return min <= 0 ? "готово" : "≈ " + dur(min) + " осталось";
   }
   function plural(n, one, few, many) {
     var a = n % 10, b = n % 100;
@@ -1425,6 +1435,18 @@ text{fill:currentColor;font-size:12px}
   var stages = Array.prototype.slice.call(document.querySelectorAll(".stage"));
   var ticks = {};
   try { (JSON.parse(load(KEY_TICKS)) || []).forEach(function (id) { ticks[id] = true; }); } catch (e) {}
+  // Returning players already know the basics: start with the quick start folded.
+  if (Object.keys(ticks).length) document.getElementById("quick").open = false;
+
+  // One milestone chip per stage, linking to it.
+  var milesList = document.getElementById("miles");
+  var miles = stages.map(function (sec) {
+    var li = document.createElement("li"), a = document.createElement("a");
+    a.href = "#" + sec.id;
+    li.appendChild(a);
+    milesList.appendChild(li);
+    return li;
+  });
 
   steps.forEach(function (li) {
     var box = li.querySelector('input[type="checkbox"]');
@@ -1453,7 +1475,7 @@ text{fill:currentColor;font-size:12px}
       li.classList.toggle("is-done", on);
       li.classList.remove("is-next");
     });
-    stages.forEach(function (sec) {
+    stages.forEach(function (sec, i) {
       var t = 0, l = 0;
       sec.querySelectorAll(".step").forEach(function (li) {
         var m = Number(li.dataset.min) || 0;
@@ -1462,7 +1484,12 @@ text{fill:currentColor;font-size:12px}
       sec.querySelector("[data-stage-left]").textContent = fmt(l);
       sec.querySelector("[data-stage-fill]").style.width = (t ? 100 * (t - l) / t : 0) + "%";
       sec.classList.toggle("is-done", l === 0);
+      var name = sec.querySelector("h2").textContent.split(":")[0];
+      miles[i].firstChild.textContent = name + (l ? " · " + dur(l) : " ✓");
+      miles[i].classList.toggle("is-done", l === 0);
+      miles[i].classList.toggle("is-current", !!nextStep && sec.contains(nextStep));
     });
+    document.getElementById("plan-total").textContent = "≈ " + dur(total);
     var pct = total ? Math.round(100 * (total - left) / total) : 0;
     document.getElementById("total-left").textContent = left ? fmt(left) : "Сюжет пройден";
     document.getElementById("total-count").textContent =
